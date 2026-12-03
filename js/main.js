@@ -124,28 +124,40 @@ seams.forEach(d=>{const p=mk(d,1.5,'dr2');p.setAttribute('stroke','#b0213f');p.s
     mk(`M${P(...l)}L${P(...tip)}L${P(...r)}`,3.6,'dr2',(k+.5)/N)}});
 
 /* ---------- schedule ---------- */
-// Opening 30-game stretch (10 three-game series). Opponent logos: drop a webp named after the team's
-// slug into assets/img/teams/ (e.g. rays.webp). Until a file exists, a coloured monogram badge shows.
+// Opening 30-game stretch (10 three-game series). Each card is themed in the opponent's colours:
+//   c1 = card ground, c2 = big diamond + logo ring, hi = dates and accents (chosen to read on c1).
+// Opponent logos: put a webp named after the team's slug in assets/img/teams/ (e.g. braves.webp).
+// Secondary logos: same folder, slug + -alt (e.g. braves-alt.webp). They show as a one-colour cut-out
+// in the team's main colour inside the corner diamond, so every card stays consistent.
+// Until a file exists, the card shows the team's initials on the logo plate.
 const SCHED=[
- {d:'Apr 2 – Apr 4',  t:'Tampa Bay Rays',    ab:'TB', slug:'rays',     c:'#092c5c',home:1,loc:'New Orleans',n:'Opening Homestand; off-day Apr 5',op:1},
- {d:'Apr 6 – Apr 8',  t:'Atlanta Braves',    ab:'ATL',slug:'braves',   c:'#ce1141',home:1,loc:'New Orleans',n:'Interleague matchup; off-day Apr 9'},
- {d:'Apr 10 – Apr 12',t:'Houston Astros',    ab:'HOU',slug:'astros',   c:'#eb6e1f',home:0,loc:'Houston',    n:'Start of Road Trip #1; off-day Apr 13'},
- {d:'Apr 14 – Apr 16',t:'Texas Rangers',     ab:'TEX',slug:'rangers',  c:'#003278',home:0,loc:'Arlington',  n:'Closes Road Trip #1; off-day Apr 17'},
- {d:'Apr 18 – Apr 20',t:'Baltimore Orioles', ab:'BAL',slug:'orioles',  c:'#df4601',home:1,loc:'New Orleans',n:'Homestand #2; off-day Apr 21'},
- {d:'Apr 22 – Apr 24',t:'Boston Red Sox',    ab:'BOS',slug:'red-sox',  c:'#bd3039',home:1,loc:'New Orleans',n:'Closes Homestand #2; off-day Apr 25'},
- {d:'Apr 26 – Apr 28',t:'New York Yankees',  ab:'NYY',slug:'yankees',  c:'#0c2340',home:0,loc:'New York',   n:'Start of Road Trip #2; no off-day before next series'},
- {d:'Apr 29 – May 1', t:'Toronto Blue Jays', ab:'TOR',slug:'blue-jays',c:'#134a8e',home:0,loc:'Toronto',    n:'Closes Road Trip #2; off-day May 2'},
- {d:'May 3 – May 5',  t:'Chicago Cubs',      ab:'CHC',slug:'cubs',     c:'#0e3386',home:1,loc:'New Orleans',n:'Homestand #3; off-day May 6'},
- {d:'May 7 – May 9',  t:'Nashville Bruins',  ab:'NSH',slug:'bruins',   c:'#f26b1d',home:0,loc:'Nashville',  n:'Division series to wrap the 30-game stretch'},
+ {d:'Apr 2 – Apr 4',  t:'Tampa Bay Rays',    ab:'TB', slug:'rays',     c1:'#092c5c',c2:'#8fbce6',hi:'#f5d130',home:1,loc:'New Orleans',n:'Opening Homestand; off-day Apr 5',op:1},
+ {d:'Apr 6 – Apr 8',  t:'Atlanta Braves',    ab:'ATL',slug:'braves',   c1:'#13274f',c2:'#ce1141',hi:'#eaaa00',home:1,loc:'New Orleans',n:'Interleague matchup; off-day Apr 9'},
+ {d:'Apr 10 – Apr 12',t:'Houston Astros',    ab:'HOU',slug:'astros',   c1:'#002d62',c2:'#eb6e1f',hi:'#f4911e',home:0,loc:'Houston',    n:'Start of Road Trip #1; off-day Apr 13'},
+ {d:'Apr 14 – Apr 16',t:'Texas Rangers',     ab:'TEX',slug:'rangers',  c1:'#003278',c2:'#c0111f',hi:'#a9c7ff',home:0,loc:'Arlington',  n:'Closes Road Trip #1; off-day Apr 17'},
+ {d:'Apr 18 – Apr 20',t:'Baltimore Orioles', ab:'BAL',slug:'orioles',  c1:'#141414',c2:'#df4601',hi:'#ff8a3d',home:1,loc:'New Orleans',n:'Homestand #2; off-day Apr 21'},
+ {d:'Apr 22 – Apr 24',t:'Boston Red Sox',    ab:'BOS',slug:'red-sox',  c1:'#a8232c',c2:'#0c2340',hi:'#ffd6d9',home:1,loc:'New Orleans',n:'Closes Homestand #2; off-day Apr 25'},
+ {d:'Apr 26 – Apr 28',t:'New York Yankees',  ab:'NYY',slug:'yankees',  c1:'#0c2340',c2:'#c4ced3',hi:'#c4ced3',home:0,loc:'New York',   n:'Start of Road Trip #2; no off-day before next series'},
+ {d:'Apr 29 – May 1', t:'Toronto Blue Jays', ab:'TOR',slug:'blue-jays',c1:'#134a8e',c2:'#e8291c',hi:'#a9cbf3',home:0,loc:'Toronto',    n:'Closes Road Trip #2; off-day May 2'},
+ {d:'May 3 – May 5',  t:'Chicago Cubs',      ab:'CHC',slug:'cubs',     c1:'#0e3386',c2:'#cc3433',hi:'#bfd0ff',home:1,loc:'New Orleans',n:'Homestand #3; off-day May 6'},
+ {d:'May 7 – May 9',  t:'Nashville Bruins',  ab:'NSH',slug:'bruins',   c1:'#0b1530',c2:'#f26b1d',hi:'#f7a35c',home:0,noAlt:1,loc:'Nashville',  n:'Division series to wrap the 30-game stretch'},
 ];
-$('#track').innerHTML=SCHED.map((g,i)=>`<article class="gm ${g.op?'op':g.home?'home':'away'}">
-  <div class="gtop"><div class="no">${String(i+1).padStart(2,'0')}</div><span class="ha ${g.home?'h':'a'}">${g.op?'Opening Day':g.home?'Home':'Away'}</span></div>
-  <div class="tl" style="--tc:${g.c}"><span>${g.ab}</span><img src="assets/img/teams/${g.slug}.webp" alt="${g.t} logo"></div>
+// shared baseball-seam motif, drawn once and reused on every card
+{let st='';const R=150,N=9;for(let k=1;k<N;k++){const a=k/N*Math.PI/2,x=200-R*Math.cos(a),y=200-R*Math.sin(a),tx=Math.sin(a),ty=-Math.cos(a),nx=-Math.cos(a),ny=-Math.sin(a);
+  st+=`M${f(x+nx*9-tx*4)} ${f(y+ny*9-ty*4)}L${f(x+tx*3)} ${f(y+ty*3)}L${f(x-nx*9-tx*4)} ${f(y-ny*9-ty*4)}`}
+ $('#seamSym').innerHTML=`<path d="M50 200A150 150 0 0 1 200 50" fill="none" stroke="currentColor" stroke-width="2"/><path d="${st}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;}
+$('#track').innerHTML=SCHED.map((g,i)=>{const no=String(i+1).padStart(2,'0');return`<article class="gm ${g.op?'op':''}" style="--c1:${g.c1};--c2:${g.c2};--hi:${g.hi}">
+  <i class="gx gx1"></i><i class="gx gx2"></i>${g.noAlt?'':`<i class="galt" data-src="assets/img/teams/${g.slug}-alt.webp" aria-hidden="true"></i>`}<svg class="gseam" viewBox="0 0 200 200" aria-hidden="true"><use href="#seam"/></svg><span class="gwm" aria-hidden="true">${no}</span>
+  <div class="gtop"><span class="gser">Series ${no}</span><span class="ha">${g.op?'Opening Day':g.home?'Home':'Away'}</span></div>
+  <div class="plate"><span>${g.ab}</span><img src="assets/img/teams/${g.slug}.webp" alt="${g.t} logo"></div>
   <div class="gd">${g.d}</div>
   <h3>${g.home?'vs.':'at'} ${g.t}</h3>
   <p class="gl">${g.home?'Home · New Orleans':'Away · '+g.loc}</p>
-  <p class="gn">${g.n}</p></article>`).join('')+`<article class="gm poster"><div class="ph" style="height:100%"><div><b>Full schedule poster</b>Upload pending<br><br><a class="btn" href="#" data-pending>View poster</a></div></div></article>`;
-$$('#track .tl img').forEach(im=>{const ok=()=>im.closest('.tl').classList.add('has');if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',()=>im.remove())}});
+  <p class="gn">${g.n}</p>
+  <div class="gbrand"><img src="assets/img/logo.webp" alt=""><span>Harlequins</span></div></article>`}).join('')+`<article class="gm poster"><div class="ph" style="height:100%"><div><b>Full schedule poster</b>Upload pending<br><br><a class="btn" href="#" data-pending>View poster</a></div></div></article>`;
+// full address, because a relative url inside a CSS variable resolves from the css/ folder
+$$('#track .galt').forEach(el=>{const u=new URL(el.dataset.src,location.href).href,t=new Image();t.onload=()=>{el.style.setProperty('--alt',`url("${u}")`);el.classList.add('on')};t.src=u});
+$$('#track .plate img').forEach(im=>{const ok=()=>im.closest('.plate').classList.add('has');if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',()=>im.remove())}});
 const hs=$('#schedule'),track=$('#track');
 const sizeHS=()=>{const native=RM||innerWidth<760;hs.classList.toggle('native',native);if(!native)hs.style.height=(track.scrollWidth-innerWidth+innerHeight+80)+'px'};
 sizeHS();addEventListener('resize',sizeHS);
