@@ -142,6 +142,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 tbody tr:hover{background:rgba(255,255,255,.04)}
 .pos{display:inline-grid;place-items:center;min-width:42px;height:28px;border-radius:6px;background:var(--pur);font-weight:700;font-size:13px}
 .blank{color:rgba(255,255,255,.35)}
+.bn{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--mute);vertical-align:middle;white-space:nowrap}
+tr.bench .pos{background:transparent;box-shadow:inset 0 0 0 2px var(--pur)}
+#roster th:first-child{width:190px}
 tfoot td{font-weight:700;color:var(--gold);background:rgba(0,0,0,.2)}
 
 /* ---------- ballpark ---------- */
@@ -204,6 +207,7 @@ tfoot td{font-weight:700;color:var(--gold);background:rgba(0,0,0,.2)}
 .plate span{font:900 38px/1 "Big Shoulders Display";color:var(--c1)}
 .plate img{display:none}
 .plate.has span{display:none}.plate.has img{display:block;width:80%;height:80%;object-fit:contain}
+.plate.wide img{width:92%;height:92%}
 .gm .gd{font:700 23px/1.1 "Big Shoulders Display";color:var(--hi);white-space:nowrap;margin-top:auto}
 .gm h3{font-size:29px;line-height:1.04;color:#fff}
 .gm p{margin:0;font-size:14px;color:rgba(255,255,255,.82)}
