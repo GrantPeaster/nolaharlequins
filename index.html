@@ -7,7 +7,7 @@
 <meta name="description" content="Official site of the New Orleans Harlequins, Major League Baseball on the bayou.">
 <link rel="icon" href="assets/img/logo.webp">
 <link rel="preload" href="assets/fonts/graduate-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/styles.css?v=14">
 </head>
 <body class="locked">
 
@@ -123,21 +123,21 @@
   <div class="wrap">
     <div class="lab rv">2027 roster</div>
     <h2 class="rv">The dream team, under the cap</h2>
-    <p class="lead rv">Twenty players and a coaching staff, drafted by the General Manager against a $223 million MLB salary cap.</p>
+    <p class="lead rv">Twenty players and a head coach, drafted by the General Manager against a $223 million MLB salary cap.</p>
     <div class="cap rv">
       <div><div class="note">Payroll committed</div><div class="big" id="payroll">$0.0M</div></div>
       <div style="text-align:right"><div class="note">Salary cap</div><div class="big" style="color:var(--cream)">$223M</div></div>
       <div class="bar"><i id="capbar"></i></div>
+      <div class="note" id="caproom" style="grid-column:1/-1;color:var(--gold2);font-weight:700"></div>
     </div>
     <div class="tabs" role="group" aria-label="Filter roster">
-      <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="P">Pitchers</button><button aria-pressed="false" data-f="C">Catchers</button><button aria-pressed="false" data-f="IF">Infield</button><button aria-pressed="false" data-f="OF">Outfield & DH</button><button aria-pressed="false" data-f="ST">Staff</button>
+      <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="P">Pitchers</button><button aria-pressed="false" data-f="C">Catchers</button><button aria-pressed="false" data-f="IF">Infield</button><button aria-pressed="false" data-f="OF">Outfield & DH</button><button aria-pressed="false" data-f="B">Bench</button><button aria-pressed="false" data-f="ST">Coach</button>
     </div>
     <div class="tw"><table>
-      <thead><tr><th>Pos</th><th>First name</th><th>Last name</th><th>Height</th><th>Weight</th><th class="num">Salary</th></tr></thead>
+      <thead><tr><th>Pos</th><th>First name</th><th>Last name</th><th class="num">Height</th><th class="num">Weight</th><th class="num">Salary</th></tr></thead>
       <tbody id="rbody"></tbody>
       <tfoot><tr><td colspan="5">Team total</td><td class="num" id="rtotal">$0</td></tr></tfoot>
     </table></div>
-    <p class="note" style="margin-top:12px">Player names, measurements and salaries are placeholders until the roster spreadsheet is uploaded.</p>
   </div>
 </section>
 
@@ -266,6 +266,6 @@
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/main.js?v=12"></script>
+<script src="js/main.js?v=14"></script>
 </body>
 </html>
