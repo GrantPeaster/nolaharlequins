@@ -124,8 +124,28 @@ seams.forEach(d=>{const p=mk(d,1.5,'dr2');p.setAttribute('stroke','#b0213f');p.s
     mk(`M${P(...l)}L${P(...tip)}L${P(...r)}`,3.6,'dr2',(k+.5)/N)}});
 
 /* ---------- schedule ---------- */
-const G=[{op:1}];for(let i=2;i<=12;i++)G.push({});
-$('#track').innerHTML=G.map((g,i)=>{const home=i%3!==2;return`<article class="gm ${g.op?'op':home?'home':'away'}"><div class="no">${String(i+1).padStart(2,'0')}</div><div class="ha">${g.op?'Opening Day · Home':home?'Home':'Away'}</div><h3>${home?'vs.':'at'} Opponent TBA</h3><p>Date TBA · ${home?'The Quins’ park':'Away park TBA'}</p></article>`}).join('')+`<article class="gm poster"><div class="ph" style="height:100%"><div><b>Full schedule poster</b>Upload pending<br><br><a class="btn" href="#" data-pending>View poster</a></div></div></article>`;
+// Opening 30-game stretch (10 three-game series). Opponent logos: drop a webp named after the team's
+// slug into assets/img/teams/ (e.g. rays.webp). Until a file exists, a coloured monogram badge shows.
+const SCHED=[
+ {d:'Apr 2 – Apr 4',  t:'Tampa Bay Rays',    ab:'TB', slug:'rays',     c:'#092c5c',home:1,loc:'New Orleans',n:'Opening Homestand; off-day Apr 5',op:1},
+ {d:'Apr 6 – Apr 8',  t:'Atlanta Braves',    ab:'ATL',slug:'braves',   c:'#ce1141',home:1,loc:'New Orleans',n:'Interleague matchup; off-day Apr 9'},
+ {d:'Apr 10 – Apr 12',t:'Houston Astros',    ab:'HOU',slug:'astros',   c:'#eb6e1f',home:0,loc:'Houston',    n:'Start of Road Trip #1; off-day Apr 13'},
+ {d:'Apr 14 – Apr 16',t:'Texas Rangers',     ab:'TEX',slug:'rangers',  c:'#003278',home:0,loc:'Arlington',  n:'Closes Road Trip #1; off-day Apr 17'},
+ {d:'Apr 18 – Apr 20',t:'Baltimore Orioles', ab:'BAL',slug:'orioles',  c:'#df4601',home:1,loc:'New Orleans',n:'Homestand #2; off-day Apr 21'},
+ {d:'Apr 22 – Apr 24',t:'Boston Red Sox',    ab:'BOS',slug:'red-sox',  c:'#bd3039',home:1,loc:'New Orleans',n:'Closes Homestand #2; off-day Apr 25'},
+ {d:'Apr 26 – Apr 28',t:'New York Yankees',  ab:'NYY',slug:'yankees',  c:'#0c2340',home:0,loc:'New York',   n:'Start of Road Trip #2; no off-day before next series'},
+ {d:'Apr 29 – May 1', t:'Toronto Blue Jays', ab:'TOR',slug:'blue-jays',c:'#134a8e',home:0,loc:'Toronto',    n:'Closes Road Trip #2; off-day May 2'},
+ {d:'May 3 – May 5',  t:'Chicago Cubs',      ab:'CHC',slug:'cubs',     c:'#0e3386',home:1,loc:'New Orleans',n:'Homestand #3; off-day May 6'},
+ {d:'May 7 – May 9',  t:'Nashville Bruins',  ab:'NSH',slug:'bruins',   c:'#f26b1d',home:0,loc:'Nashville',  n:'Division series to wrap the 30-game stretch'},
+];
+$('#track').innerHTML=SCHED.map((g,i)=>`<article class="gm ${g.op?'op':g.home?'home':'away'}">
+  <div class="gtop"><div class="no">${String(i+1).padStart(2,'0')}</div><span class="ha ${g.home?'h':'a'}">${g.op?'Opening Day':g.home?'Home':'Away'}</span></div>
+  <div class="tl" style="--tc:${g.c}"><span>${g.ab}</span><img src="assets/img/teams/${g.slug}.webp" alt="${g.t} logo"></div>
+  <div class="gd">${g.d}</div>
+  <h3>${g.home?'vs.':'at'} ${g.t}</h3>
+  <p class="gl">${g.home?'Home · New Orleans':'Away · '+g.loc}</p>
+  <p class="gn">${g.n}</p></article>`).join('')+`<article class="gm poster"><div class="ph" style="height:100%"><div><b>Full schedule poster</b>Upload pending<br><br><a class="btn" href="#" data-pending>View poster</a></div></div></article>`;
+$$('#track .tl img').forEach(im=>{const ok=()=>im.closest('.tl').classList.add('has');if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',()=>im.remove())}});
 const hs=$('#schedule'),track=$('#track');
 const sizeHS=()=>{const native=RM||innerWidth<760;hs.classList.toggle('native',native);if(!native)hs.style.height=(track.scrollWidth-innerWidth+innerHeight+80)+'px'};
 sizeHS();addEventListener('resize',sizeHS);
@@ -144,9 +164,9 @@ $('#qr').innerHTML=`<g fill="#22103a">${q}</g>`;
 
 /* ---------- project hub ---------- */
 const hub=[['Step 1',[['Team basics','#story'],['Team website','#top'],['Team logo','#logos'],['Roster with salary','#roster'],['Stadium seating & pricing','#ballpark']]],
- ['Step 2',[['Schedule poster','#schedule'],['Clothing design','#shop'],['Business cards or ticket','#gameday'],['VIP or press pass','#gameday'],['Magazine ad or cover','#gameday']]],
+ ['Step 2',[['Schedule (30 games)','#schedule'],['Schedule poster','#schedule'],['Clothing design','#shop'],['Business cards or ticket','#gameday'],['VIP or press pass','#gameday'],['Magazine ad or cover','#gameday']]],
  ['Step 3',[['Promotion & sponsorship deck','#gameday'],['Pre-game, music mix or Jumbotron','#gameday'],['French Quarter & beignets','#french-quarter'],['Front office','#front-office']]]];
-$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}">${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='French Quarter & beignets'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
+$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}">${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='French Quarter & beignets'||l[0]==='Schedule (30 games)'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
 
 /* ---------- reveals ---------- */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.15});
