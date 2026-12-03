@@ -63,12 +63,35 @@ const cities=[['New Orleans',250,330],['Baton Rouge',190,300],['Jackson',210,170
 $('#L2').innerHTML=cities.slice(1).map(c=>`<path class="dr" pathLength="1" stroke="#0f7a43" stroke-width="3" d="M250 330L${c[1]} ${c[2]}"/>`).join('')+cities.map((c,i)=>`<circle cx="${c[1]}" cy="${c[2]}" r="${i?8:16}" fill="${i?'#fbf3e4':'#f5b623'}"/><text x="${c[1]}" y="${i?c[2]-16:c[2]+40}" fill="#c5b6d6" font-size="14" text-anchor="middle" font-family="Public Sans">${c[0]}</text>`).join('');
 
 /* ---------- roster ---------- */
-const pos=[['SP','P'],['SP','P'],['SP','P'],['SP','P'],['SP','P'],['RP','P'],['RP','P'],['RP','P'],['RP','P'],['CL','P'],['C','C'],['C','C'],['1B','IF'],['2B','IF'],['3B','IF'],['SS','IF'],['LF','OF'],['CF','OF'],['RF','OF'],['DH','OF'],['MGR','ST'],['PC','ST'],['BC','ST']];
-const R=pos.map(([p,g])=>({p,g,f:'',l:'',h:'',w:'',s:0}));
-const money=v=>'$'+v.toLocaleString('en-US');
-const drawRoster=f=>{$('#rbody').innerHTML=R.filter(r=>f==='all'||r.g===f).map(r=>`<tr><td><span class="pos">${r.p}</span></td><td class="${r.f?'':'blank'}">${r.f||'Player TBA'}</td><td class="${r.l?'':'blank'}">${r.l||'—'}</td><td class="blank">${r.h||'—'}</td><td class="blank">${r.w||'—'}</td><td class="num ${r.s?'':'blank'}">${r.s?money(r.s):'$ TBA'}</td></tr>`).join('');
-  const tot=R.reduce((a,r)=>a+r.s,0);$('#rtotal').textContent=money(tot);$('#payroll').textContent='$'+(tot/1e6).toFixed(1)+'M';$('#capbar').style.setProperty('--w',Math.min(100,tot/223e6*100)+'%')};
+// g = filter group (P pitchers, C catchers, IF infield, OF outfield & DH, ST staff); b = bench player
+const R=[
+ ['Zack','Wheeler','SP','P',"6'4\"",195,42000000],
+ ['Tarik','Skubal','SP','P',"6'3\"",240,32000000],
+ ['Trevor','Rogers','SP','P',"6'5\"",230,6200000],
+ ['Paul','Skenes','SP','P',"6'6\"",260,1085000],
+ ['Luis','Morales','SP','P',"6'3\"",200,780000],
+ ['Edwin','Díaz','RP','P',"6'3\"",165,18500000],
+ ['Tyler','Holton','RP','P',"6'2\"",200,1575000],
+ ['Cade','Smith','RP','P',"6'5\"",235,824600],
+ ['William','Contreras','C','C',"5'10\"",217,9400000],
+ ['Tyler','Soderstrom','1B','IF',"6'1\"",200,1428571],
+ ['Ozzie','Albies','2B','IF',"5'7\"",165,7000000],
+ ['Gunnar','Henderson','SS','IF',"6'3\"",230,8500000],
+ ['Colt','Keith','3B','IF',"6'2\"",211,4333333],
+ ['Julio','Rodríguez','OF','OF',"6'4\"",228,17441666],
+ ['Corbin','Carroll','OF','OF',"5'10\"",180,13875000],
+ ['Jarren','Duran','OF','OF',"6'0\"",205,7700000],
+ ['Shohei','Ohtani','DH','OF',"6'4\"",210,28216994],
+ ['Adley','Rutschman','C','C',"6'1\"",230,7250000,1],
+ ['Spencer','Torkelson','1B','IF',"6'1\"",220,4075000,1],
+ ['Roman','Anthony','OF','OF',"6'3\"",200,2625000,1],
+ ['Dave','Roberts','HC','ST',"5'10\"",180,8100000],
+].map(([f,l,p,g,h,w,s,b])=>({f,l,p,g,h,w,s,b:!!b}));
+const CAP=223e6,money=v=>'$'+v.toLocaleString('en-US');
+const drawRoster=f=>{$('#rbody').innerHTML=R.filter(r=>f==='all'||(f==='B'?r.b:r.g===f)).map(r=>`<tr${r.b?' class="bench"':''}><td><span class="pos" title="${r.p==='HC'?'Head coach':r.p}">${r.p}</span>${r.b?'<span class="bn">Bench</span>':''}${r.p==='HC'?'<span class="bn">Head coach</span>':''}</td><td>${r.f}</td><td><b>${r.l}</b></td><td class="num">${r.h}</td><td class="num">${r.w} lbs</td><td class="num">${money(r.s)}</td></tr>`).join('')};
 drawRoster('all');
+{const tot=R.reduce((a,r)=>a+r.s,0);$('#rtotal').textContent=money(tot);$('#payroll').textContent='$'+(tot/1e6).toFixed(1)+'M';$('#caproom').textContent=tot<=CAP?`${money(CAP-tot)} under the cap`:`${money(tot-CAP)} over the cap`;
+ const capIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){$('#capbar').style.setProperty('--w',Math.min(100,tot/CAP*100)+'%');capIO.disconnect()}},{threshold:.4});capIO.observe($('#capbar'));}
 $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRoster(b.dataset.f)});
 
 /* ---------- ballpark ---------- */
@@ -157,7 +180,7 @@ $('#track').innerHTML=SCHED.map((g,i)=>{const no=String(i+1).padStart(2,'0');ret
   <div class="gbrand"><img src="assets/img/logo.webp" alt=""><span>Harlequins</span></div></article>`}).join('')+`<article class="gm poster"><div class="ph" style="height:100%"><div><b>Full schedule poster</b>Upload pending<br><br><a class="btn" href="#" data-pending>View poster</a></div></div></article>`;
 // full address, because a relative url inside a CSS variable resolves from the css/ folder
 $$('#track .galt').forEach(el=>{const u=new URL(el.dataset.src,location.href).href,t=new Image();t.onload=()=>{el.style.setProperty('--alt',`url("${u}")`);el.classList.add('on')};t.src=u});
-$$('#track .plate img').forEach(im=>{const ok=()=>im.closest('.plate').classList.add('has');if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',()=>im.remove())}});
+$$('#track .plate img').forEach(im=>{const ok=()=>{const pl=im.closest('.plate');pl.classList.add('has');if(im.naturalWidth>im.naturalHeight*1.6)pl.classList.add('wide')};if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',()=>im.remove())}});
 const hs=$('#schedule'),track=$('#track');
 const sizeHS=()=>{const native=RM||innerWidth<760;hs.classList.toggle('native',native);if(!native)hs.style.height=(track.scrollWidth-innerWidth+innerHeight+80)+'px'};
 sizeHS();addEventListener('resize',sizeHS);
@@ -178,7 +201,7 @@ $('#qr').innerHTML=`<g fill="#22103a">${q}</g>`;
 const hub=[['Step 1',[['Team basics','#story'],['Team website','#top'],['Team logo','#logos'],['Roster with salary','#roster'],['Stadium seating & pricing','#ballpark']]],
  ['Step 2',[['Schedule (30 games)','#schedule'],['Schedule poster','#schedule'],['Clothing design','#shop'],['Business cards or ticket','#gameday'],['VIP or press pass','#gameday'],['Magazine ad or cover','#gameday']]],
  ['Step 3',[['Promotion & sponsorship deck','#gameday'],['Pre-game, music mix or Jumbotron','#gameday'],['French Quarter & beignets','#french-quarter'],['Front office','#front-office']]]];
-$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}">${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='French Quarter & beignets'||l[0]==='Schedule (30 games)'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
+$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}">${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='French Quarter & beignets'||l[0]==='Schedule (30 games)'||l[0]==='Roster with salary'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
 
 /* ---------- reveals ---------- */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.15});
