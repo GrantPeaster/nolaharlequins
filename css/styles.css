@@ -186,25 +186,34 @@ tfoot td{font-weight:700;color:var(--gold);background:rgba(0,0,0,.2)}
 .hs .pin{position:sticky;top:68px;height:calc(100vh - 68px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:28px}
 .hs .head{padding:0 max(5vw,16px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .track{display:flex;gap:18px;padding:0 max(5vw,16px);will-change:transform}
-.gm{flex:0 0 clamp(260px,24vw,300px);min-height:min(440px,66vh);border-radius:22px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
-.gm::after{content:"";position:absolute;right:-48px;bottom:-48px;width:150px;height:150px;transform:rotate(45deg);background:var(--c);opacity:.3}
-.gm.home{--c:var(--pur)}.gm.away{--c:var(--grn)}
-.gm>*{position:relative;z-index:1}
-.gtop{display:flex;justify-content:space-between;align-items:start;gap:10px}
-.gm .no{font:900 54px/1 "Big Shoulders Display";color:var(--gold)}
-.gm .ha{font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.gm .ha.h{background:rgba(245,182,35,.16);color:var(--gold2)}.gm .ha.a{background:rgba(15,122,67,.35);color:#bff0d3}
-.tl{width:104px;height:104px;margin:18px 0 10px;border-radius:50%;display:grid;place-items:center;background:var(--tc);box-shadow:0 0 0 3px rgba(255,255,255,.14);overflow:hidden}
-.tl span{font:900 32px/1 "Big Shoulders Display";color:#fff;letter-spacing:.02em}
-.tl img{display:none}
-.tl.has{background:none;box-shadow:none;border-radius:0;width:150px;height:140px;overflow:visible;margin:8px 0 6px}
-.tl.has span{display:none}.tl.has img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
-.gm .gd{font:700 22px/1.1 "Big Shoulders Display";color:var(--gold2);white-space:nowrap;margin-top:auto}
-.gm h3{font-size:28px;line-height:1.05}
-.gm p{margin:0;font-size:14px;color:var(--mute)}
-.gm .gl{font-weight:700;color:var(--ink)}
+/* schedule cards: one shared template, themed per opponent via --c1 / --c2 / --hi */
+.gm{flex:0 0 clamp(270px,25vw,310px);min-height:min(470px,70vh);border-radius:22px;padding:20px 22px 0;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;isolation:isolate;
+  background:var(--harl),var(--c1,var(--bg2));color:#fff;box-shadow:0 24px 50px -28px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.1)}
+.gm>*{position:relative;z-index:2}
+.gm .gx{position:absolute;z-index:0;pointer-events:none;transform:rotate(45deg)}
+.gm .gx1{width:250px;height:250px;right:-120px;top:-110px;background:var(--c2)}
+.gm .gx2{width:250px;height:250px;right:-92px;top:-82px;border:2px solid rgba(255,255,255,.32)}
+.gm .gseam{position:absolute;z-index:0;right:-96px;top:150px;width:230px;height:230px;color:var(--hi);opacity:.38;pointer-events:none;transform:scaleX(-1)}
+.gm .gwm{position:absolute;z-index:1;right:12px;bottom:30px;font:900 150px/.8 "Big Shoulders Display";color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.14);pointer-events:none}
+.gm .galt{position:absolute;z-index:1;right:14px;top:58px;width:74px;height:74px;display:none;background:var(--c1);-webkit-mask:var(--alt) center/contain no-repeat;mask:var(--alt) center/contain no-repeat;pointer-events:none}
+.gm .galt.on{display:block}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gser{font:700 18px/1 "Big Shoulders Display";color:var(--hi);letter-spacing:.02em}
+.gm .ha{font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px;white-space:nowrap;background:rgba(0,0,0,.32);color:#fff;backdrop-filter:blur(4px)}
+.plate{width:128px;height:128px;margin:16px 0 12px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 5px var(--c2),0 0 0 9px rgba(255,255,255,.18),0 16px 30px -10px rgba(0,0,0,.6)}
+.plate span{font:900 38px/1 "Big Shoulders Display";color:var(--c1)}
+.plate img{display:none}
+.plate.has span{display:none}.plate.has img{display:block;width:80%;height:80%;object-fit:contain}
+.gm .gd{font:700 23px/1.1 "Big Shoulders Display";color:var(--hi);white-space:nowrap;margin-top:auto}
+.gm h3{font-size:29px;line-height:1.04;color:#fff}
+.gm p{margin:0;font-size:14px;color:rgba(255,255,255,.82)}
+.gm .gl{font-weight:700;color:#fff}
 .gm .gn{line-height:1.4}
-.gm.op{background:var(--gold);color:#22103a}.gm.op .no{color:var(--pur)}.gm.op p,.gm.op .gl{color:#3d2a55}.gm.op .gd{color:var(--pur)}.gm.op .ha.h{background:var(--pur);color:#fff}
+.gbrand{display:flex;align-items:center;gap:6px;margin:16px -22px 0;padding:7px 22px 9px;font:400 13px/1 Graduate;color:rgba(255,255,255,.75);
+  background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6'%3E%3Cpath d='M4 0L8 3L4 6L0 3Z' fill='%235b1f96'/%3E%3Cpath d='M12 0L16 3L12 6L8 3Z' fill='%230f7a43'/%3E%3Cpath d='M20 0L24 3L20 6L16 3Z' fill='%23f5b623'/%3E%3C/svg%3E") top left/24px 6px repeat-x;border-top:0;padding-top:12px}
+.gbrand img{width:20px;height:auto}
+.gm.op{box-shadow:0 24px 50px -28px rgba(0,0,0,.8),inset 0 0 0 3px var(--gold)}
+.gm.op .ha{background:var(--gold);color:#22103a}
 .gm.poster{background:none}
 .sstats{display:flex;gap:10px;flex-wrap:wrap}
 .sstats span{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--mute)}
