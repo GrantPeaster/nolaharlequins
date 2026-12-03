@@ -45,7 +45,7 @@ p{margin:0 0 1em;max-width:62ch}
 #stage .medal{width:min(470px,88vw);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(circle at 50% 42%,#2a1146,#14091f 70%);box-shadow:0 0 0 6px var(--gold),0 0 0 14px rgba(20,9,31,.55),0 30px 80px rgba(0,0,0,.5)}
 #stage .mark{position:relative;width:64%;aspect-ratio:800/663}
 #stage .mark svg,#stage .mark .logo{position:absolute;inset:0;width:100%;height:100%}
-#stage .s{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.6,0,.3,1) forwards}
+#stage .s{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.02 2;stroke-dashoffset:1.02;animation:draw .95s cubic-bezier(.55,0,.35,1) forwards}
 #stage .mark svg{transition:opacity .6s}
 #stage .logo{opacity:0;transform:scale(.94);transition:opacity .6s,transform .6s cubic-bezier(.3,1.6,.5,1)}
 #stage.done .logo{opacity:1;transform:none}#stage.done .mark svg{opacity:0}
