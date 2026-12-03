@@ -6,8 +6,7 @@
 <title>New Orleans Harlequins</title>
 <meta name="description" content="Official site of the New Orleans Harlequins, Major League Baseball on the bayou.">
 <link rel="icon" href="assets/img/logo.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Graduate&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/graduate-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="locked">
@@ -16,22 +15,26 @@
 <div id="stage" aria-label="Loading the Harlequins site">
   <div class="cur l"></div><div class="cur r"></div>
   <div class="core">
-    <div style="position:relative">
-      <svg viewBox="0 0 200 210" aria-hidden="true">
-        <path class="s" pathLength="1" style="animation-delay:.1s" d="M70 84C52 40 18 46 12 92"/>
-        <path class="s" pathLength="1" style="animation-delay:.25s" d="M88 84C84 34 128 2 166 20"/>
-        <path class="s" pathLength="1" style="animation-delay:.4s" d="M130 84C156 44 190 58 188 96"/>
-        <circle class="s" pathLength="1" style="animation-delay:.6s" cx="12" cy="100" r="9"/>
-        <circle class="s" pathLength="1" style="animation-delay:.7s" cx="172" cy="18" r="9"/>
-        <circle class="s" pathLength="1" style="animation-delay:.8s" cx="188" cy="104" r="9"/>
-        <path class="s" pathLength="1" style="animation-delay:.5s;stroke-width:6" d="M38 84H162V148L100 204L38 148Z"/>
-        <path class="s" pathLength="1" style="animation-delay:1s" d="M100 66L110 82L100 98L90 82Z"/>
-        <path class="fillin" d="M60 118Q78 110 92 126Q74 130 60 118ZM140 118Q122 110 108 126Q126 130 140 118ZM66 150Q100 176 134 150Q100 162 66 150Z" fill="var(--cream)"/>
-      </svg>
-      <img class="logo" src="assets/img/logo.webp" alt="">
+    <div class="medal">
+      <div class="mark">
+        <svg viewBox="0 0 800 663" aria-hidden="true">
+        <path class="s" pathLength="1" style="animation-delay:0.08s" d="M401 660L396 658L380 642L204 455L202 450L208 434L212 416L210 380L196 324L178 304L157 296L131 294L112 300L97 310L90 317L90 322L100 345L100 361L98 372L83 392L70 400L59 404L42 404L31 400L12 387L2 369L2 337L10 322L28 305L36 266L56 221L74 195L110 162L155 138L200 128L237 128L280 140L286 132L302 97L318 73L345 44L367 28L397 14L428 4L439 2L496 2L529 10L552 20L577 36L599 58L617 64L628 75L636 91L638 108L632 124L616 139L616 142L621 146L650 152L679 166L702 184L730 212L754 254L764 280L768 306L786 320L796 335L796 369L786 387L777 396L765 402L746 404L729 400L710 386L700 367L698 345L710 320L704 312L681 298L667 294L640 296L621 304L604 323L590 381L588 417L596 451L596 455L401 660Z"/>
+        <path class="s" pathLength="1" style="animation-delay:0.19s" d="M344 316L205 314L181 292L153 282L131 282L110 288L90 300L74 316L59 312L56 304L66 266L82 234L96 215L121 190L148 174L173 164L199 158L231 158L249 162L271 170L292 186L310 204L322 223L336 255L346 297L346 313L344 316Z"/>
+        <path class="s" pathLength="1" style="animation-delay:0.31s" d="M365 298L360 296L356 264L340 220L324 194L306 173L312 145L332 104L346 84L368 64L395 46L430 34L455 30L489 30L513 36L537 46L536 48L511 50L490 58L470 74L450 98L428 138L410 185L404 217L400 262L365 298Z"/>
+        <path class="s" pathLength="1" style="animation-delay:0.42s" d="M597 124L581 120L576 114L572 102L576 89L589 80L600 80L608 84L612 88L616 98L614 113L607 120L597 124Z"/>
+        <path class="s" pathLength="1" style="animation-delay:0.53s" d="M400 616L380 599L236 447L236 442L242 417L242 400L238 377L228 341L230 334L354 332L372 317L396 290L400 288L438 328L446 334L563 332L570 335L558 388L558 415L562 438L562 446L560 451L416 603L400 616Z"/>
+        <path class="s" pathLength="1" style="animation-delay:0.65s" d="M402 598L548 444L546 392L554 355L554 348L488 346L442 346L407 380L399 386L362 350L354 346L247 346L244 354L252 381L254 409L250 444L380 582L396 598L402 598Z"/>
+        <path class="s" pathLength="1" style="animation-delay:0.76s" d="M53 380L37 376L28 367L24 359L24 347L30 337L36 330L49 326L65 330L72 338L76 348L76 359L72 369L66 374L53 380Z"/>
+        <path class="s" pathLength="1" style="animation-delay:0.88s" d="M752 380L745 380L735 376L726 366L722 358L724 344L728 337L736 330L747 326L763 330L772 341L776 351L770 369L761 376L752 380Z"/>
+        <path class="s" pathLength="1" style="animation-delay:0.99s" d="M344 440L323 438L309 432L298 418L280 379L285 378L344 404L360 417L372 435L372 438L344 440Z"/>
+        <path class="s" pathLength="1" style="animation-delay:1.10s" d="M472 440L426 438L426 436L436 420L455 404L518 378L520 380L500 421L487 434L472 440Z"/>
+        <path class="s" pathLength="1" style="animation-delay:1.22s" d="M403 522L381 520L366 512L352 502L338 488L343 486L363 490L411 490L444 482L476 468L482 467L472 483L444 508L425 518L403 522Z"/>
+        </svg>
+        <img class="logo" src="assets/img/logo.webp" alt="">
+      </div>
+      <div class="ct" id="ct">0</div>
+      <div class="tag">The masks are coming off</div>
     </div>
-    <div class="ct" id="ct">0</div>
-    <div class="tag">The masks are coming off</div>
   </div>
   <button class="btn skip" id="skip">Skip intro</button>
 </div>
@@ -54,7 +57,7 @@
   <div>
     <div class="lab rv">Major League Baseball · Founded on the bayou</div>
     <div class="city rv d1">New Orleans</div>
-    <h1 class="rv d1">Harle&shy;quins</h1>
+    <h1 class="rv d1">Harlequins</h1>
     <p class="lead rv d2">Baseball the way New Orleans does everything: with a brass band, a mask, and something fried on the side. Meet the Quins and their jester, Quin.</p>
     <div class="acts rv d2"><a class="btn solid" href="#ballpark">Season tickets</a><a class="btn" href="#story">Meet the club</a></div>
     <div class="next rv d3">
@@ -70,10 +73,7 @@
     <i class="flt" data-speed="-.4" style="right:2%;top:52%;--c:var(--pur);--s:26px"></i>
     <i class="flt" data-speed=".35" style="left:12%;top:60%;--c:var(--cream);--s:16px"></i>
     <img class="quin" data-speed=".12" src="assets/img/quin.webp" alt="Quin, the Harlequins jester mascot, in a green QUINS jersey and purple pants">
-    <svg class="balc" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-      <rect x="0" y="14" width="1200" height="10" fill="#f5b623"/><rect x="0" y="106" width="1200" height="14" fill="#f5b623"/>
-      <g id="rail" stroke="#f5b623" stroke-width="3" fill="none"></g>
-    </svg>
+    <svg class="balc" id="balc" aria-hidden="true"></svg>
   </div>
 </section>
 
@@ -147,7 +147,7 @@
     <h2 class="rv">Pick your seat in the park</h2>
     <p class="lead rv">Tap a section to see who it's for. Prices land once the General Manager sets the season pricing strategy.</p>
     <div class="park">
-      <div class="pfig rv"><svg id="parkSvg" viewBox="0 0 600 520" role="group" aria-label="Ballpark seating diagram"></svg>
+      <div class="pfig rv"><svg id="parkSvg" viewBox="0 36 600 534" role="group" aria-label="Ballpark seating diagram"></svg>
         <div class="legend" id="legend"></div></div>
       <div>
         <div class="pinfo rv d1" id="pinfo" aria-live="polite"></div>
@@ -167,7 +167,7 @@
 <!-- FRENCH QUARTER -->
 <section class="band fq" id="french-quarter">
   <div class="wrap">
-    <svg class="iron" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" data-draw><path class="dr2" pathLength="1" stroke="#f5b623" stroke-width="3" id="ironPath" d=""/></svg>
+    <svg class="iron" id="iron" aria-hidden="true"></svg>
     <div class="fqtop">
       <div><div class="lab rv">Left field plaza</div><h2 class="rv">The French Quarter</h2></div>
       <div class="rv d1"><p class="lead" style="color:#d9f0e2">A whole section of the ballpark dressed like the Vieux Carré: iron-lace balconies over the outfield wall, gas-lamp lanterns, a brass band on the concourse, and powdered sugar on everything.</p>
