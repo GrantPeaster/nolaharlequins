@@ -7,17 +7,19 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearT
 
 /* ---------- staging screen ---------- */
 const stage=$('#stage');let seen=false;
-try{seen=sessionStorage.getItem('quinsIntro')==='1'}catch(e){}
+const forceIntro=location.hash==='#intro';           // visit the site with #intro on the end to replay the intro
+try{seen=!forceIntro&&sessionStorage.getItem('quinsIntro')==='1'}catch(e){}
 const finish=()=>{if(stage.classList.contains('open'))return;stage.classList.add('done','open');document.body.classList.remove('locked');try{sessionStorage.setItem('quinsIntro','1')}catch(e){}setTimeout(()=>{stage.remove();$$('.hero .rv').forEach(e=>e.classList.add('in'))},1150)};
 if(seen||RM){stage.remove();document.body.classList.remove('locked')}
 else{
+  // Timeline: outline draws 0-1.75s while the counter climbs -> full outline holds -> colour logo fades in -> curtains open
   const ct=$('#ct');const imgs=[...document.images].slice(0,3);let loaded=0;
-  const p=imgs.map(i=>i.complete?Promise.resolve():new Promise(r=>{i.onload=i.onerror=r}));
-  p.forEach(x=>x.then(()=>loaded++));
-  const t0=performance.now(),MIN=2300;
-  const step=now=>{const tp=clamp((now-t0)/MIN),lp=(loaded+1)/(imgs.length+1);const v=Math.round(Math.min(tp,lp)*100);ct.textContent=v;
-    if(v<100)requestAnimationFrame(step);else{stage.classList.add('done');setTimeout(finish,650)}};
-  requestAnimationFrame(step);$('#skip').onclick=finish;
+  imgs.forEach(i=>{if(i.complete)loaded++;else i.addEventListener('load',()=>loaded++,{once:true}),i.addEventListener('error',()=>loaded++,{once:true})});
+  const t0=performance.now(),DRAW=1750,HOLD=550,REVEAL=900;let timers=[];
+  const step=now=>{const tp=clamp((now-t0)/DRAW),lp=(loaded+1)/(imgs.length+1);const v=Math.round(Math.min(tp,lp)*100);ct.textContent=v;
+    if(v<100)requestAnimationFrame(step);
+    else timers.push(setTimeout(()=>{stage.classList.add('done');timers.push(setTimeout(finish,REVEAL))},HOLD))};
+  requestAnimationFrame(step);$('#skip').onclick=()=>{timers.forEach(clearTimeout);finish()};
 }
 
 /* ---------- nav ---------- */
