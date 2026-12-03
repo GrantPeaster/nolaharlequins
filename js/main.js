@@ -12,12 +12,17 @@ try{seen=!forceIntro&&sessionStorage.getItem('quinsIntro')==='1'}catch(e){}
 const finish=()=>{if(stage.classList.contains('open'))return;stage.classList.add('done','open');document.body.classList.remove('locked');try{sessionStorage.setItem('quinsIntro','1')}catch(e){}setTimeout(()=>{stage.remove();$$('.hero .rv').forEach(e=>e.classList.add('in'))},1150)};
 if(seen||RM){stage.remove();document.body.classList.remove('locked')}
 else{
-  // Timeline: outline draws 0-1.75s while the counter climbs -> full outline holds -> colour logo fades in -> curtains open
+  // Timeline: outline draws over 2s while the counter climbs -> full outline holds -> colour logo fades in -> curtains open
   const ct=$('#ct');const imgs=[...document.images].slice(0,3);let loaded=0;
   imgs.forEach(i=>{if(i.complete)loaded++;else i.addEventListener('load',()=>loaded++,{once:true}),i.addEventListener('error',()=>loaded++,{once:true})});
-  const t0=performance.now(),DRAW=1750,HOLD=550,REVEAL=900;let timers=[];
-  const step=now=>{const tp=clamp((now-t0)/DRAW),lp=(loaded+1)/(imgs.length+1);const v=Math.round(Math.min(tp,lp)*100);ct.textContent=v;
-    if(v<100)requestAnimationFrame(step);
+  // Each outline piece is drawn by script in real pixel lengths, on the same clock as the counter,
+  // so the full outline is always complete exactly when the counter reads 100.
+  const lines=$$('#stage .s').map(el=>{const len=el.getTotalLength()+2;el.style.strokeDasharray=`${len} ${len}`;el.style.strokeDashoffset=len;el.classList.add('ready');return{el,len}});
+  const N=lines.length,WIN=.5,ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+  const paint=pr=>lines.forEach(({el,len},i)=>{const st=N>1?i*(1-WIN)/(N-1):0;el.style.strokeDashoffset=len*(1-ease(clamp((pr-st)/WIN)))});
+  const t0=performance.now(),DRAW=2000,HOLD=600,REVEAL=900;let timers=[];
+  const step=now=>{const tp=clamp((now-t0)/DRAW),lp=(loaded+1)/(imgs.length+1),pr=Math.min(tp,lp);ct.textContent=Math.round(pr*100);paint(pr);
+    if(pr<1)requestAnimationFrame(step);
     else timers.push(setTimeout(()=>{stage.classList.add('done');timers.push(setTimeout(finish,REVEAL))},HOLD))};
   requestAnimationFrame(step);$('#skip').onclick=()=>{timers.forEach(clearTimeout);finish()};
 }
