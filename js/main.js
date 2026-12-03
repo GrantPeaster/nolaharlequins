@@ -32,9 +32,17 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-pending]')
 const tk=['Harlequins baseball','French Quarter seats','The Jumbo Laces beignet','Season tickets coming soon','Meet Quin','Laissez les bons temps rouler'];
 $('#tk').innerHTML=[...tk,...tk].map(t=>`<span>${t}</span>`).join('');
 
-/* ---------- hero balcony rail ---------- */
-let rail='';for(let x=0;x<=1200;x+=40){rail+=`<line x1="${x}" y1="24" x2="${x}" y2="106"/>`;if(x<1200)rail+=`<path d="M${x} 65c10-24 30-24 40 0c-10 24-30 24-40 0z"/><circle cx="${x+20}" cy="65" r="4"/>`}
-$('#rail').innerHTML=rail;
+/* ---------- hero balcony rail + iron lace (drawn at real width, never stretched) ---------- */
+const balc=$('#balc'),ironSvg=$('#iron');
+const drawBalc=()=>{const W=Math.max(1,Math.round(balc.clientWidth)),H=84,step=36;let g='';
+  for(let x=step/2;x<W;x+=step){g+=`<line x1="${x}" y1="14" x2="${x}" y2="72"/>`;g+=`<path d="M${x} 43c9-13 18-13 18 0c0 9-9 9-9 4M${x+step} 43c-9-13-18-13-18 0c0 9 9 9 9 4"/>`}
+  balc.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  balc.innerHTML=`<rect x="0" y="4" width="${W}" height="10" rx="2" fill="#f5b623"/><rect x="0" y="72" width="${W}" height="12" fill="#f5b623"/><g stroke="#f5b623" stroke-width="3" fill="none" stroke-linecap="round">${g}</g>`};
+const drawIron=()=>{const W=Math.max(1,Math.round(ironSvg.clientWidth)),H=70,step=56;let d=`M0 62H${W}M0 68H${W}`;
+  for(let x=0;x<W;x+=step){const m=x+step/2;d+=`M${x} 62C${x} 30 ${m-4} 16 ${m} 34C${m+2} 44 ${m-10} 46 ${m-9} 38M${x+step} 62C${x+step} 30 ${m+4} 16 ${m} 34C${m-2} 44 ${m+10} 46 ${m+9} 38M${m} 34V8`}
+  ironSvg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  ironSvg.innerHTML=`<path class="dr2" id="ironPath" pathLength="1" d="${d}" fill="none" stroke="#f5b623" stroke-width="2.5" stroke-linecap="round"/>`};
+const artRO=new ResizeObserver(()=>{drawBalc();drawIron();frame()});artRO.observe(balc);artRO.observe(ironSvg);
 
 /* ---------- story layers ---------- */
 let d='';for(let i=0;i<12;i++){const a=i/12*Math.PI*2,x=250+150*Math.cos(a),y=250+150*Math.sin(a);d+=`<path class="dr" pathLength="1" stroke="${['#5b1f96','#0f7a43','#f5b623'][i%3]}" stroke-width="6" d="M${x} ${y-28}L${x+18} ${y}L${x} ${y+28}L${x-18} ${y}Z"/>`}
@@ -52,25 +60,38 @@ drawRoster('all');
 $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRoster(b.dataset.f)});
 
 /* ---------- ballpark ---------- */
-const CX=300,CY=380,pt=(r,a)=>[CX+r*Math.sin(a*Math.PI/180),CY-r*Math.cos(a*Math.PI/180)];
-const sector=(r1,r2,a1,a2)=>{const[p1,p2,p3,p4]=[pt(r2,a1),pt(r2,a2),pt(r1,a2),pt(r1,a1)],lg=Math.abs(a2-a1)>180?1:0;return`M${p1}A${r2} ${r2} 0 ${lg} 1 ${p2}L${p3}A${r1} ${r1} 0 ${lg} 0 ${p4}Z`};
+const HX=300,HY=420,FL=300;                      // home plate, foul-line length
+const f=(v)=>v.toFixed(1);
+const pt=(r,a)=>[HX+r*Math.sin(a*Math.PI/180),HY-r*Math.cos(a*Math.PI/180)];  // a: 0 = centre field, + = first-base side
+const P=(x,y)=>`${f(x)} ${f(y)}`;
+const nL=[-Math.SQRT1_2,Math.SQRT1_2],nR=[Math.SQRT1_2,Math.SQRT1_2];          // outward normals of the foul lines
+const onLine=(side,t,d)=>{const s=side<0?-1:1;return[HX+s*t*FL*Math.SQRT1_2+(side<0?nL:nR)[0]*d,HY-t*FL*Math.SQRT1_2+(side<0?nL:nR)[1]*d]};
+const lineSeg=(side,t0,t1,d)=>`M${P(...onLine(side,t0,d))}L${P(...onLine(side,t1,d))}`;
+const homeArc=(d,gap)=>{const a0=135-gap,a1=-135+gap;const A=pt(d,180+45-gap),B=pt(d,180-45+gap);return`M${P(...A)}A${d} ${d} 0 0 0 ${P(...B)}`};
+const arcBand=(r,a1,a2)=>`M${P(...pt(r,a1))}A${r} ${r} 0 0 1 ${P(...pt(r,a2))}`;
 const tiers={Premium:'#f5b623',Average:'#7a3cc0',Budget:'#2f9a63',Special:'#d0183f'};
 const S=[
- {n:'Home Plate Club',t:'Premium',d:'Padded seats right behind the plate, in-seat service and club lounge access.',g:[[30,86,140,220]]},
- {n:'Lower Bowl',t:'Average',d:'Down the lines from first and third. Close to the action, great for foul balls.',g:[[62,170,48,138],[62,170,222,312]]},
- {n:'Upper Deck',t:'Budget',d:'Panoramic views over the whole park and the city skyline.',g:[[180,240,48,118],[180,240,242,312]]},
- {n:'The French Quarter',t:'Special',d:'Left field plaza with iron-lace balcony tables, a brass band and the beignet stand. Priced at the Average tier.',g:[[282,344,-46,-10]]},
- {n:'Bayou Bleachers',t:'Budget',d:'Right field bench seating for the loudest fans in the park.',g:[[282,344,10,46]]},
+ {n:'Home Plate Club',t:'Premium',d:'Padded seats right behind the plate, in-seat service and club lounge access.',g:[[homeArc(50,1.5),44]]},
+ {n:'Lower Bowl',t:'Average',d:'Down the lines from first and third. Close to the action, great for foul balls.',g:[[lineSeg(-1,.012,.9,50),44],[lineSeg(1,.012,.9,50),44]]},
+ {n:'Upper Deck',t:'Budget',d:'Panoramic views over the whole park and the city skyline.',g:[[lineSeg(-1,.012,.7,112),46],[homeArc(112,1.2),46],[lineSeg(1,.012,.7,112),46]]},
+ {n:'The French Quarter',t:'Special',d:'Left field plaza with iron-lace balcony tables, a brass band and the beignet stand. Priced at the Average tier.',g:[[arcBand(330,-45,-7),42]],label:'French Quarter',id:'fqArc'},
+ {n:'Bayou Bleachers',t:'Budget',d:'Right field bench seating for the loudest fans in the park.',g:[[arcBand(330,7,45),42]],label:'Bayou Bleachers',id:'bbArc'},
 ];
-let ps=`<path d="${sector(0,270,-45,45)}" fill="#0f6b3a"/><path d="${sector(0,140,-45,45)}" fill="#13804a"/>
-<path d="M${pt(0,0)}L${pt(92,45)}L${pt(130,0)}L${pt(92,-45)}Z" fill="#b5804a"/><path d="M${pt(14,0)}L${pt(78,45)}L${pt(114,0)}L${pt(78,-45)}Z" fill="#13804a"/>
-<circle cx="${pt(62,0)[0]}" cy="${pt(62,0)[1]}" r="9" fill="#b5804a"/>
-<path class="dr2" pathLength="1" fill="none" stroke="#fbf3e4" stroke-width="2" d="M${pt(270,-45)}L${pt(0,0)}L${pt(270,45)}"/>
-<path class="dr2" pathLength="1" fill="none" stroke="#f5b623" stroke-width="5" d="M${pt(272,-45)}A272 272 0 0 1 ${pt(272,45)}"/>
-<path d="${sector(282,320,-8,8)}" fill="#26123d"/><text x="${CX}" y="${pt(300,0)[1]+5}" text-anchor="middle" fill="#c5b6d6" font-size="12" font-family="Public Sans">Jumbotron</text>
-<rect x="${CX-5}" y="${CY-5}" width="10" height="10" fill="#fff" transform="rotate(45 ${CX} ${CY})"/>`;
-S.forEach((s,i)=>{s.g.forEach(g=>{ps+=`<path class="sec" data-i="${i}" tabindex="0" role="button" aria-label="${s.n}, ${s.t} tier" fill="${tiers[s.t]}" d="${sector(...g)}"/>`})});
-const lp=pt(318,-28);ps+=`<text x="${lp[0]}" y="${lp[1]}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Public Sans" pointer-events="none">French Quarter</text>`;
+const B=(r)=>pt(r,0);
+let ps=`<path d="M${P(HX,HY)}L${P(...pt(FL,-45))}A${FL} ${FL} 0 0 1 ${P(...pt(FL,45))}Z" fill="#0f6b3a"/>
+<path d="${arcBand(FL-7,-45,45)}" fill="none" stroke="#9c6b3c" stroke-width="12"/>
+<path d="M${P(HX,HY)}L${P(...pt(150,-45))}A150 150 0 0 1 ${P(...pt(150,45))}Z" fill="#13804a"/>
+<path d="M${P(HX,HY+14)}L${P(...pt(104,45))}A110 110 0 0 0 ${P(...pt(104,-45))}Z" fill="#b5804a"/>
+<path d="M${P(...pt(16,0))}L${P(...pt(80,45))}L${P(...pt(116,0))}L${P(...pt(80,-45))}Z" fill="#13804a"/>
+<circle cx="${f(B(62)[0])}" cy="${f(B(62)[1])}" r="9" fill="#b5804a"/>
+${[[80,45],[116,0],[80,-45]].map(([r,a])=>{const[x,y]=pt(r,a);return`<rect x="${f(x-5)}" y="${f(y-5)}" width="10" height="10" fill="#fff" transform="rotate(45 ${f(x)} ${f(y)})"/>`}).join('')}
+<path class="dr2" pathLength="1" fill="none" stroke="#fbf3e4" stroke-width="2.5" d="M${P(...pt(FL,-45))}L${P(HX,HY)}L${P(...pt(FL,45))}"/>
+<path class="dr2" pathLength="1" fill="none" stroke="#f5b623" stroke-width="5" d="${arcBand(FL+2,-45,45)}"/>
+<rect x="${HX-26}" y="${f(pt(330,0)[1]-11)}" width="52" height="22" rx="3" fill="#26123d" stroke="#f5b623" stroke-width="1.5"/>
+<text x="${HX}" y="${f(pt(330,0)[1]-18)}" text-anchor="middle" fill="#c5b6d6" font-size="12" font-family="Public Sans">Jumbotron</text>
+<path d="M${P(HX-8,HY-2)}h16v-8l-8-7-8 7z" fill="#fff" transform="rotate(180 ${HX} ${HY-6})"/>`;
+S.forEach((s,i)=>s.g.forEach(([d,w],k)=>{ps+=`<path class="sec" data-i="${i}" ${s.id&&!k?`id="${s.id}"`:''} tabindex="0" role="button" aria-label="${s.n}, ${s.t==='Special'?'Average':s.t} tier" stroke="${tiers[s.t]}" stroke-width="${w}" d="${d}"/>`}));
+S.filter(s=>s.label).forEach(s=>{ps+=`<text font-size="14" font-weight="700" fill="#fff" font-family="Public Sans" pointer-events="none" dy="5"><textPath href="#${s.id}" startOffset="50%" text-anchor="middle">${s.label}</textPath></text>`});
 $('#parkSvg').innerHTML=ps;
 $('#legend').innerHTML=Object.entries(tiers).map(([k,c])=>`<span><i style="background:${c}"></i>${k==='Special'?'French Quarter':k}</span>`).join('');
 const pick=i=>{const s=S[i];$$('.sec').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
@@ -79,19 +100,16 @@ $('#parkSvg').addEventListener('click',e=>{const t=e.target.closest('.sec');if(t
 $('#parkSvg').addEventListener('keydown',e=>{const t=e.target.closest('.sec');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+t.dataset.i)}});
 pick(3);
 
-/* ---------- iron lace + beignet ---------- */
-let ip='M0 80';for(let x=0;x<1200;x+=60)ip+=` M${x} 80C${x+5} 30 ${x+30} 20 ${x+30} 45C${x+30} 62 ${x+12} 60 ${x+14} 48M${x+30} 45C${x+30} 20 ${x+55} 30 ${x+60} 80`;
-$('#ironPath').setAttribute('d',ip+' M0 82H1200 M0 88H1200');
+/* ---------- beignet ---------- */
 let sg='',seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 for(let i=0;i<260;i++){const x=90+rnd()*230,y=62+rnd()*185;sg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.8+rnd()*2.6).toFixed(1)}" opacity="${(.55+rnd()*.45).toFixed(2)}"/>`}
 $('#sugar').innerHTML=sg;
-const L=$('#laces');const seams=['M148 64Q100 152 148 244','M252 64Q300 152 252 244'];
-seams.forEach((d,si)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('stroke-width','5');p.setAttribute('pathLength','1');p.setAttribute('class','dr2');L.appendChild(p);
-  const len=p.getTotalLength(),dir=si?1:-1;
-  for(let k=1;k<12;k++){const a=p.getPointAtLength(len*k/12),b=p.getPointAtLength(len*k/12+2),tx=b.x-a.x,ty=b.y-a.y,m=Math.hypot(tx,ty)||1,nx=-ty/m*dir,ny=tx/m*dir;
-    const s=document.createElementNS(NS,'path');
-    s.setAttribute('d',`M${a.x+nx*4} ${a.y+ny*4}L${a.x+nx*18-tx/m*7} ${a.y+ny*18-ty/m*7}M${a.x+nx*4} ${a.y+ny*4}L${a.x+nx*18+tx/m*7} ${a.y+ny*18+ty/m*7}`);
-    s.setAttribute('stroke-width','5.5');s.setAttribute('pathLength','1');s.setAttribute('class','dr2');s.dataset.k=k/12;L.appendChild(s)}});
+const L=$('#laces');const seams=['M150 66Q104 154 150 242','M250 66Q296 154 250 242'];
+const mk=(d,w,cls,k)=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',d);e.setAttribute('stroke-width',w);e.setAttribute('pathLength','1');e.setAttribute('class',cls);if(k!=null)e.dataset.k=k;L.appendChild(e);return e};
+seams.forEach(d=>{const p=mk(d,1.5,'dr2');p.setAttribute('stroke','#b0213f');p.setAttribute('stroke-opacity','.55');const len=p.getTotalLength(),N=15;
+  for(let k=0;k<N;k++){const at=len*(k+.5)/N,a=p.getPointAtLength(at),b=p.getPointAtLength(Math.min(len,at+1)),m=Math.hypot(b.x-a.x,b.y-a.y)||1,tx=(b.x-a.x)/m,ty=(b.y-a.y)/m,nx=-ty,ny=tx;
+    const tip=[a.x+tx*2.5,a.y+ty*2.5],l=[a.x-tx*3.5+nx*8,a.y-ty*3.5+ny*8],r=[a.x-tx*3.5-nx*8,a.y-ty*3.5-ny*8];
+    mk(`M${P(...l)}L${P(...tip)}L${P(...r)}`,3.6,'dr2',(k+.5)/N)}});
 
 /* ---------- schedule ---------- */
 const G=[{op:1}];for(let i=2;i<=12;i++)G.push({});
@@ -124,19 +142,19 @@ $$('.rv').forEach(e=>{if(!e.closest('.hero')||seen||RM)rvIO.observe(e)});
 
 /* ---------- scroll engine ---------- */
 const par=$$('[data-speed]'),chaps=$$('.chap'),bars=$$('#prog b'),lays=[0,1,2,3].map(i=>$('#L'+i));
-const story=$('#story'),bfig=$('#bfig'),park=$('#parkSvg'),iron=$('.iron');
+const story=$('#story'),bfig=$('#bfig'),park=$('#parkSvg'),iron=$('#iron');
 const prog=el=>{const r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight*.55+r.height*.5))};
 let cur=-1,tick=false;
-const frame=()=>{tick=false;const y=scrollY;
+function frame(){tick=false;const y=scrollY;
   if(!RM)par.forEach(e=>e.style.transform=`translateY(${y*+e.dataset.speed}px)${e.classList.contains('flt')?' rotate(45deg)':''}`);
   if(innerWidth>820){const r=story.getBoundingClientRect(),tot=story.offsetHeight-innerHeight,p=clamp(-r.top/tot),i=Math.min(3,Math.floor(p*4));
     bars.forEach((b,k)=>b.style.setProperty('--p',clamp(p*4-k)));
     if(i!==cur){cur=i;chaps.forEach((c,k)=>c.classList.toggle('on',k===i));lays.forEach((l,k)=>{l.classList.toggle('on',k===i);l.setAttribute('opacity',k===i?1:0)})}}
   const bp=RM?1:prog(bfig);$$('#laces .dr2').forEach(s=>{const k=+(s.dataset.k||0);s.style.strokeDashoffset=s.dataset.k?(bp>k*.8+.15?0:1):1-clamp(bp*1.2)});
   const pp=RM?1:prog(park);$$('#parkSvg .dr2').forEach(s=>s.style.strokeDashoffset=1-clamp(pp*1.3));
-  $('#ironPath').style.strokeDashoffset=RM?0:1-clamp(prog(iron)*1.4);
+  const ipath=$('#ironPath');if(ipath)ipath.style.strokeDashoffset=RM?0:1-clamp(prog(iron)*1.4);
   if(!hs.classList.contains('native')){const r=hs.getBoundingClientRect(),tot=hs.offsetHeight-innerHeight,p=clamp(-r.top/tot);track.style.transform=`translateX(${-p*(track.scrollWidth-innerWidth)}px)`;$('#sbar').style.width=p*100+'%'}
-};
+}
 $$('#laces path[data-k]').forEach(s=>s.style.transition='stroke-dashoffset .35s');
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
 addEventListener('resize',frame);frame();
