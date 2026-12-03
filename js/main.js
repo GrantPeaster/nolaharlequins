@@ -126,7 +126,7 @@ seams.forEach(d=>{const p=mk(d,1.5,'dr2');p.setAttribute('stroke','#b0213f');p.s
 /* ---------- schedule ---------- */
 // Opening 30-game stretch (10 three-game series). Each card is themed in the opponent's colours:
 //   c1 = card ground, c2 = big diamond + logo ring, hi = dates and accents (chosen to read on c1).
-// Opponent logos: put a webp named after the team's slug in assets/img/teams/ (e.g. braves.webp).
+// Opponent logos: put a webp named after the team's slug in assets/img/ (e.g. braves.webp).
 // Secondary logos: same folder, slug + -alt (e.g. braves-alt.webp). They show as a one-colour cut-out
 // in the team's main colour inside the corner diamond, so every card stays consistent.
 // Until a file exists, the card shows the team's initials on the logo plate.
@@ -147,9 +147,9 @@ const SCHED=[
   st+=`M${f(x+nx*9-tx*4)} ${f(y+ny*9-ty*4)}L${f(x+tx*3)} ${f(y+ty*3)}L${f(x-nx*9-tx*4)} ${f(y-ny*9-ty*4)}`}
  $('#seamSym').innerHTML=`<path d="M50 200A150 150 0 0 1 200 50" fill="none" stroke="currentColor" stroke-width="2"/><path d="${st}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;}
 $('#track').innerHTML=SCHED.map((g,i)=>{const no=String(i+1).padStart(2,'0');return`<article class="gm ${g.op?'op':''}" style="--c1:${g.c1};--c2:${g.c2};--hi:${g.hi}">
-  <i class="gx gx1"></i><i class="gx gx2"></i>${g.noAlt?'':`<i class="galt" data-src="assets/img/teams/${g.slug}-alt.webp" aria-hidden="true"></i>`}<svg class="gseam" viewBox="0 0 200 200" aria-hidden="true"><use href="#seam"/></svg><span class="gwm" aria-hidden="true">${no}</span>
+  <i class="gx gx1"></i><i class="gx gx2"></i>${g.noAlt?'':`<i class="galt" data-src="assets/img/${g.slug}-alt.webp" aria-hidden="true"></i>`}<svg class="gseam" viewBox="0 0 200 200" aria-hidden="true"><use href="#seam"/></svg><span class="gwm" aria-hidden="true">${no}</span>
   <div class="gtop"><span class="gser">Series ${no}</span><span class="ha">${g.op?'Opening Day':g.home?'Home':'Away'}</span></div>
-  <div class="plate"><span>${g.ab}</span><img src="assets/img/teams/${g.slug}.webp" alt="${g.t} logo"></div>
+  <div class="plate"><span>${g.ab}</span><img src="assets/img/${g.slug}.webp" alt="${g.t} logo"></div>
   <div class="gd">${g.d}</div>
   <h3>${g.home?'vs.':'at'} ${g.t}</h3>
   <p class="gl">${g.home?'Home · New Orleans':'Away · '+g.loc}</p>
