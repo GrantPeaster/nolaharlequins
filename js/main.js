@@ -81,7 +81,7 @@ const R=[
  ['Julio','Rodríguez','OF','OF',"6'4\"",228,17441666],
  ['Corbin','Carroll','OF','OF',"5'10\"",180,13875000],
  ['Jarren','Duran','OF','OF',"6'0\"",205,7700000],
- ['Shohei','Ohtani','DH','OF',"6'4\"",210,28216994],
+ ['Shohei','Ohtani','DH','OF',"6'4\"",210,2000000],
  ['Adley','Rutschman','C','C',"6'1\"",230,7250000,1],
  ['Spencer','Torkelson','1B','IF',"6'1\"",220,4075000,1],
  ['Roman','Anthony','OF','OF',"6'3\"",200,2625000,1],
@@ -152,6 +152,7 @@ seams.forEach(d=>{const p=mk(d,1.5,'dr2');p.setAttribute('stroke','#b0213f');p.s
 // Opponent logos: put a webp named after the team's slug in assets/img/ (e.g. braves.webp).
 // Secondary logos: same folder, slug + -alt (e.g. braves-alt.webp). They show as a one-colour cut-out
 // in the team's main colour inside the corner diamond, so every card stays consistent.
+// tone:1 = the alt file is already two-tone (team colour + white) and is shown as-is.
 // Until a file exists, the card shows the team's initials on the logo plate.
 const SCHED=[
  {d:'Apr 2 – Apr 4',  t:'Tampa Bay Rays',    ab:'TB', slug:'rays',     c1:'#092c5c',c2:'#8fbce6',hi:'#f5d130',home:1,loc:'New Orleans',n:'Opening Homestand; off-day Apr 5',op:1},
@@ -161,8 +162,8 @@ const SCHED=[
  {d:'Apr 18 – Apr 20',t:'Baltimore Orioles', ab:'BAL',slug:'orioles',  c1:'#141414',c2:'#df4601',hi:'#ff8a3d',home:1,loc:'New Orleans',n:'Homestand #2; off-day Apr 21'},
  {d:'Apr 22 – Apr 24',t:'Boston Red Sox',    ab:'BOS',slug:'red-sox',  c1:'#a8232c',c2:'#0c2340',hi:'#ffd6d9',home:1,loc:'New Orleans',n:'Closes Homestand #2; off-day Apr 25'},
  {d:'Apr 26 – Apr 28',t:'New York Yankees',  ab:'NYY',slug:'yankees',  c1:'#0c2340',c2:'#c4ced3',hi:'#c4ced3',home:0,loc:'New York',   n:'Start of Road Trip #2; no off-day before next series'},
- {d:'Apr 29 – May 1', t:'Toronto Blue Jays', ab:'TOR',slug:'blue-jays',c1:'#134a8e',c2:'#e8291c',hi:'#a9cbf3',home:0,loc:'Toronto',    n:'Closes Road Trip #2; off-day May 2'},
- {d:'May 3 – May 5',  t:'Chicago Cubs',      ab:'CHC',slug:'cubs',     c1:'#0e3386',c2:'#cc3433',hi:'#bfd0ff',home:1,loc:'New Orleans',n:'Homestand #3; off-day May 6'},
+ {d:'Apr 29 – May 1', t:'Toronto Blue Jays', ab:'TOR',slug:'blue-jays',c1:'#134a8e',c2:'#e8291c',hi:'#a9cbf3',tone:1,home:0,loc:'Toronto',    n:'Closes Road Trip #2; off-day May 2'},
+ {d:'May 3 – May 5',  t:'Chicago Cubs',      ab:'CHC',slug:'cubs',     c1:'#0e3386',c2:'#cc3433',hi:'#bfd0ff',tone:1,home:1,loc:'New Orleans',n:'Homestand #3; off-day May 6'},
  {d:'May 7 – May 9',  t:'Nashville Bruins',  ab:'NSH',slug:'bruins',   c1:'#0b1530',c2:'#f26b1d',hi:'#f7a35c',home:0,noAlt:1,loc:'Nashville',  n:'Division series to wrap the 30-game stretch'},
 ];
 // shared baseball-seam motif, drawn once and reused on every card
@@ -170,7 +171,7 @@ const SCHED=[
   st+=`M${f(x+nx*9-tx*4)} ${f(y+ny*9-ty*4)}L${f(x+tx*3)} ${f(y+ty*3)}L${f(x-nx*9-tx*4)} ${f(y-ny*9-ty*4)}`}
  $('#seamSym').innerHTML=`<path d="M50 200A150 150 0 0 1 200 50" fill="none" stroke="currentColor" stroke-width="2"/><path d="${st}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;}
 $('#track').innerHTML=SCHED.map((g,i)=>{const no=String(i+1).padStart(2,'0');return`<article class="gm ${g.op?'op':''}" style="--c1:${g.c1};--c2:${g.c2};--hi:${g.hi}">
-  <i class="gx gx1"></i><i class="gx gx2"></i>${g.noAlt?'':`<i class="galt" data-src="assets/img/${g.slug}-alt.webp" aria-hidden="true"></i>`}<svg class="gseam" viewBox="0 0 200 200" aria-hidden="true"><use href="#seam"/></svg><span class="gwm" aria-hidden="true">${no}</span>
+  <i class="gx gx1"></i><i class="gx gx2"></i>${g.noAlt?'':`<i class="galt${g.tone?' tone':''}" data-src="assets/img/${g.slug}-alt.webp" aria-hidden="true"></i>`}<svg class="gseam" viewBox="0 0 200 200" aria-hidden="true"><use href="#seam"/></svg><span class="gwm" aria-hidden="true">${no}</span>
   <div class="gtop"><span class="gser">Series ${no}</span><span class="ha">${g.op?'Opening Day':g.home?'Home':'Away'}</span></div>
   <div class="plate"><span>${g.ab}</span><img src="assets/img/${g.slug}.webp" alt="${g.t} logo"></div>
   <div class="gd">${g.d}</div>
@@ -180,7 +181,7 @@ $('#track').innerHTML=SCHED.map((g,i)=>{const no=String(i+1).padStart(2,'0');ret
   <div class="gbrand"><img src="assets/img/logo.webp" alt=""><span>Harlequins</span></div></article>`}).join('')+`<article class="gm poster"><div class="ph" style="height:100%"><div><b>Full schedule poster</b>Upload pending<br><br><a class="btn" href="#" data-pending>View poster</a></div></div></article>`;
 // full address, because a relative url inside a CSS variable resolves from the css/ folder
 $$('#track .galt').forEach(el=>{const u=new URL(el.dataset.src,location.href).href,t=new Image();t.onload=()=>{el.style.setProperty('--alt',`url("${u}")`);el.classList.add('on')};t.src=u});
-$$('#track .plate img').forEach(im=>{const ok=()=>{const pl=im.closest('.plate');pl.classList.add('has');if(im.naturalWidth>im.naturalHeight*1.6)pl.classList.add('wide')};if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',()=>im.remove())}});
+$$('#track .plate img').forEach(im=>{const ok=()=>{const pl=im.closest('.plate');pl.classList.add('has');if(im.naturalWidth>im.naturalHeight*1.6)pl.classList.add('wide');else if(im.naturalHeight>im.naturalWidth*1.2)pl.classList.add('tall')};if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',()=>im.remove())}});
 const hs=$('#schedule'),track=$('#track');
 const sizeHS=()=>{const native=RM||innerWidth<760;hs.classList.toggle('native',native);if(!native)hs.style.height=(track.scrollWidth-innerWidth+innerHeight+80)+'px'};
 sizeHS();addEventListener('resize',sizeHS);
