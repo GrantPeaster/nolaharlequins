@@ -289,30 +289,43 @@ sizeHS();addEventListener('resize',sizeHS);
 
 /* ---------- uniforms ---------- */
 {
+// Signature details are shared by all three uniforms, so they are listed once. Each uniform only stores
+// where each detail sits on its own image (x%, y%) and which side the label goes (r/l).
+const SIG=[['cap','Jester cap crest'],['crest','Left-chest jester crest'],['sleeve','Harlequin sleeves'],['buckle','Fleur-de-lis buckle'],['socks','Harlequin socks'],['cleats','Fleur-de-lis cleats']];
 const U={
- home:{n:'Home',d:'Parade white with purple piping and an oversized jester crest across the chest. White cap with a purple brim, white pants with a purple side stripe.',
-   m:[[52,2.8,'Jester cap crest'],[52,22,'Oversized jester crest'],[10,24,'Harlequin diamond sleeves'],[52,41,'Fleur-de-lis buckle'],[24,81,'Harlequin socks'],[19,91,'Fleur-de-lis cleats']]},
- city:{n:'City (Primary)',d:'Our primary look: black with gold piping, a left-chest jester crest and gold-trimmed numbers. Black cap with a purple brim, black pants with a gold stripe.',
-   m:[[51,2.8,'Jester cap crest'],[63,22,'Left-chest jester crest'],[9,26,'Harlequin diamond sleeves'],[51,41,'Fleur-de-lis buckle'],[20,81,'Harlequin socks'],[18,90,'Fleur-de-lis cleats']]},
- alt:{n:'Alternate',d:'Royal purple with gold piping and a left-chest jester crest, worn with grey pants and a purple side stripe. Purple cap with a gold brim.',
-   m:[[55,2.8,'Jester cap crest'],[68,22,'Left-chest jester crest'],[9,26,'Harlequin diamond sleeves'],[55,41,'Fleur-de-lis buckle'],[22,81,'Harlequin socks'],[20,91,'Fleur-de-lis cleats']]},
+ home:{n:'Home',d:'Parade white for home games, with purple piping and purple-trimmed numbers.',
+   spec:[['Jersey','White, purple piping'],['Cap','White, purple brim'],['Pants','White, purple side stripe']],
+   at:{cap:[60,2.6,'r'],crest:[83,21.5,'r'],sleeve:[2,26,'l'],buckle:[58,42,'r'],socks:[16,81,'l'],cleats:[13,90,'l']}},
+ city:{n:'City (Primary)',d:'Our primary look: black and gold, made for night games under the lights.',
+   spec:[['Jersey','Black, gold piping'],['Cap','Black, purple brim'],['Pants','Black, gold side stripe']],
+   at:{cap:[64,2.8,'r'],crest:[81,22,'r'],sleeve:[3,26,'l'],buckle:[60,41,'r'],socks:[14,81,'l'],cleats:[11,90,'l']}},
+ alt:{n:'Alternate',d:'Royal purple for special occasions and Carnival season.',
+   spec:[['Jersey','Royal purple, gold piping'],['Cap','Purple, gold brim'],['Pants','Grey, purple side stripe']],
+   at:{cap:[66,2.8,'r'],crest:[80,22,'r'],sleeve:[3,26,'l'],buckle:[63,41,'r'],socks:[16,81,'l'],cleats:[13,91,'l']}},
 };
 const ORDER=['home','city','alt'],sec=$('#uniforms'),figs=$$('#ustage .uf');
-figs.forEach(fg=>{const k=fg.dataset.k;fg.querySelector('.umk').innerHTML=U[k].m.map(([x,y,t],i)=>`<button style="left:${x}%;top:${y}%" class="${x>55?'flip':''}" data-n="${i+1}" aria-label="${i+1}: ${t}" tabindex="-1"><span class="tip">${t}</span></button>`).join('')});
+figs.forEach(fg=>{const at=U[fg.dataset.k].at;fg.querySelector('.umk').innerHTML=SIG.map(([k,t])=>{const[x,y,side]=at[k];return`<div class="pin ${side}" data-d="${k}" style="left:${x}%;top:${y}%"><i class="dot"></i><span class="lead"></span><span class="lbl">${t}</span></div>`}).join('')});
+$('#usig').innerHTML=SIG.map(([k,t])=>`<li><button data-d="${k}" aria-pressed="false">${t}</button></li>`).join('');
+let pinned=null;
+// leader length: reach from the detail to just past the uniform's edge, so the label never sits on the garment
+const place=()=>{const fg=$('#ustage .uf.c');if(!fg)return;const w=fg.clientWidth;fg.querySelectorAll('.pin').forEach(p=>{const x=parseFloat(p.style.left)/100;p.style.setProperty('--len',Math.round((p.classList.contains('r')?(1-x):x)*w+16)+'px')})};
+const showPin=k=>{$$('#ustage .pin').forEach(p=>p.classList.toggle('on',p.dataset.d===k));$$('#usig button').forEach(b=>{b.classList.toggle('on',b.dataset.d===k);b.setAttribute('aria-pressed',b.dataset.d===k&&pinned===k)})};
 const show=k=>{const i=ORDER.indexOf(k);sec.dataset.u=k;
-  figs.forEach(fg=>{const j=ORDER.indexOf(fg.dataset.k),rel=(j-i+3)%3;fg.className='uf '+(rel===0?'c':rel===1?'r':'l');
-    fg.querySelectorAll('.umk button').forEach(b=>b.tabIndex=rel===0?0:-1);fg.setAttribute('aria-hidden',rel!==0)});
+  figs.forEach(fg=>{const j=ORDER.indexOf(fg.dataset.k),rel=(j-i+3)%3;fg.className='uf '+(rel===0?'c':rel===1?'r':'l');fg.setAttribute('aria-hidden',rel!==0)});
   $$('.usel button').forEach(b=>b.setAttribute('aria-selected',b.dataset.u===k));
   $('#uname').textContent=U[k].n;$('#udesc').textContent=U[k].d;
-  $('#ufeat').innerHTML=U[k].m.map(m=>`<li>${m[2]}</li>`).join('')};
+  $('#uspec').innerHTML=U[k].spec.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  setTimeout(place,950);showPin(pinned)};
 $$('.usel button').forEach(b=>b.onclick=()=>show(b.dataset.u));
-figs.forEach(fg=>fg.addEventListener('click',e=>{if(!fg.classList.contains('c')&&!e.target.closest('.umk'))show(fg.dataset.k)}));
-// link markers and the numbered list
-const hot=(n,on)=>{$$('#ustage .uf.c .umk button').forEach(b=>b.classList.toggle('hot',on&&+b.dataset.n===n));$$('#ufeat li').forEach((l,i)=>l.classList.toggle('hot',on&&i+1===n))};
-$('#ustage').addEventListener('mouseover',e=>{const b=e.target.closest('.umk button');if(b)hot(+b.dataset.n,true)});
-$('#ustage').addEventListener('mouseout',e=>{if(e.target.closest('.umk button'))hot(0,false)});
-$('#ufeat').addEventListener('mouseover',e=>{const l=e.target.closest('li');if(l)hot([...l.parentNode.children].indexOf(l)+1,true)});
-$('#ufeat').addEventListener('mouseleave',()=>hot(0,false));
+figs.forEach(fg=>fg.addEventListener('click',()=>{if(!fg.classList.contains('c'))show(fg.dataset.k)}));
+const usig=$('#usig');
+usig.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)showPin(b.dataset.d)});
+usig.addEventListener('mouseleave',()=>showPin(pinned));
+usig.addEventListener('focusin',e=>{const b=e.target.closest('button');if(b)showPin(b.dataset.d)});
+usig.addEventListener('focusout',()=>showPin(pinned));
+usig.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pinned=pinned===b.dataset.d?null:b.dataset.d;showPin(pinned)});
+$$('.udet .ud[data-d]').forEach(t=>{t.addEventListener('mouseenter',()=>showPin(t.dataset.d));t.addEventListener('mouseleave',()=>showPin(pinned))});
+new ResizeObserver(place).observe($('#ustage'));
 $('#upal').innerHTML=[['#2b0940','Midnight purple'],['#622784','Royal purple'],['#da971a','Crown gold'],['#01382c','Bayou green'],['#eae4e8','Parade white'],['#100e0e','Jazz black']].map(([c,n])=>`<li><i style="--c:${c}"></i><span><b>${n}</b>${c.toUpperCase()}</span></li>`).join('');
 show('city');
 }
