@@ -164,25 +164,52 @@ tfoot td{font-weight:700;color:var(--gold);background:rgba(0,0,0,.2)}
 @media(max-width:900px){.park{grid-template-columns:1fr}}
 
 /* ---------- french quarter ---------- */
-.fq{background:linear-gradient(180deg,var(--grn2),#06361f);overflow:hidden}
-.fq::before{content:"";position:absolute;inset:0;background:var(--harl);pointer-events:none}
-.fqg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;position:relative}
-.fq h2{font-family:Graduate;font-weight:400;color:var(--gold2)}
-.bfig{position:relative;aspect-ratio:4/3.2}
-.bfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.plate{fill:#f7f1e6}
-.menuL{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:2px}
-.menuL li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.25)}
-.menuL strong{font-size:18px}
-.menuL span{grid-column:1;color:var(--mute);font-size:15px}
-.menuL em{grid-row:1;grid-column:2;font-style:normal;color:var(--gold2);font-weight:700;white-space:nowrap}
-.menuL .star strong{color:var(--gold2)}
-.fqtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-bottom:56px;position:relative}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
-.feat div{background:rgba(0,0,0,.22);border-radius:16px;padding:16px;border:1px solid rgba(255,255,255,.12)}
-.feat b{display:block;color:var(--gold2);font-size:17px}
+/* ---------- ballpark tour: two parts (main park / French Quarter), diamond-wipe slides ---------- */
+.tour{overflow:hidden;transition:background-color .8s;background:var(--harl),radial-gradient(ellipse at 20% 30%,#3a1569 0,var(--bg) 65%)}
+.tour[data-mode=fq]{background:var(--harl),radial-gradient(ellipse at 20% 30%,#0f7a43 0,#06361f 70%)}
 .iron{position:relative;display:block;width:100%;height:70px;margin:0 0 34px}
-@media(max-width:860px){.fqg,.fqtop{grid-template-columns:1fr}.feat{grid-template-columns:1fr}}
+.thead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:end;margin-bottom:34px}
+.tour h2{font-family:Graduate;font-weight:400;color:var(--gold2)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:20px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.modes button{min-height:64px;border:0;border-radius:15px;background:none;color:var(--mute);font:inherit;text-align:left;padding:10px 16px;cursor:pointer;transition:.3s}
+.modes b{display:block;font:700 22px/1.1 "Big Shoulders Display";color:var(--ink)}
+.modes span{font-size:13px}
+.modes button[aria-selected=true]{background:var(--gold);color:#3d2a55}.modes button[aria-selected=true] b{color:#22103a}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tstage{position:relative;aspect-ratio:5/4;max-height:72vh;border-radius:48% 48% 22px 22px/32% 32% 22px 22px;overflow:hidden;background:#140a20;
+  box-shadow:0 0 0 6px var(--gold),0 0 0 14px rgba(0,0,0,.28),0 40px 80px -30px rgba(0,0,0,.8)}
+.tstage::after{content:"";position:absolute;inset:14px;border-radius:inherit;border:2px solid rgba(255,255,255,.35);pointer-events:none;z-index:5}
+.ts{position:absolute;inset:0;z-index:1;clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.ts.on{z-index:3;clip-path:polygon(50% -75%,175% 50%,50% 175%,-75% 50%)}
+.ts.was{z-index:2;clip-path:polygon(50% -75%,175% 50%,50% 175%,-75% 50%)}
+.ts.snap{transition:none}
+.ts svg.scene,.ts .rimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ts.on svg.scene{animation:drift 9s ease-out forwards}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.trail{position:absolute;left:0;right:0;bottom:0;width:100%;height:58px;z-index:4;opacity:0;transition:opacity .6s;pointer-events:none}
+.tour[data-mode=fq] .trail{opacity:1}
+.tsoon,.tcount{position:absolute;z-index:6;bottom:24px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(20,9,31,.72);backdrop-filter:blur(6px);color:var(--cream)}
+.tsoon{left:24px}.tcount{right:24px;font-variant-numeric:tabular-nums}
+.tstage.hasimg .tsoon{display:none}
+.tkick{font-weight:700;color:var(--gold2);font-size:15px}
+.tinfo h3{font-size:clamp(34px,4.4vw,52px);margin:8px 0 14px;color:#fff}
+.tinfo .lead{min-height:5.2em;color:#e6dcef}
+.tour[data-mode=fq] .tinfo .lead{color:#d9f0e2}
+.tchips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0}
+.tchips li{font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);white-space:nowrap}
+.tnav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tbtn{min-width:48px;min-height:48px;border-radius:999px;border:2px solid var(--gold);background:none;color:var(--gold);font:700 18px/1 "Public Sans";cursor:pointer;padding:0 14px}
+.tbtn:hover{background:rgba(245,182,35,.14)}
+.tplay{font-size:14px;margin-left:auto}
+.tdots{display:flex;gap:14px;padding:0 6px}
+.tdots button{width:36px;height:36px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+.tdots i{width:22px;height:22px;transform:rotate(45deg);border:2px solid rgba(255,255,255,.55);border-radius:3px;transition:.3s}
+.tdots button[aria-current=true] i{background:var(--gold);border-color:var(--gold);transform:rotate(45deg) scale(1.25)}
+.tbar{height:4px;border-radius:2px;background:var(--line);margin-top:18px;overflow:hidden}
+.tbar i{display:block;height:100%;width:0;background:var(--gold)}
+.bplate{fill:#f7f1e6}
+@media(max-width:900px){.thead,.tgrid{grid-template-columns:1fr}.tstage{max-height:none}.tinfo .lead{min-height:0}}
+@media(max-width:520px){.modes{grid-template-columns:1fr}.tstage{border-radius:40% 40% 18px 18px/22% 22% 18px 18px}.tsoon{display:none}}
 
 /* ---------- schedule (pinned horizontal) ---------- */
 .hs{position:relative;background:var(--bg)}
