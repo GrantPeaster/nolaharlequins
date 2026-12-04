@@ -287,9 +287,39 @@ const hs=$('#schedule'),track=$('#track');
 const sizeHS=()=>{const native=RM||innerWidth<760;hs.classList.toggle('native',native);if(!native)hs.style.height=(track.scrollWidth-innerWidth+innerHeight+80)+'px'};
 sizeHS();addEventListener('resize',sizeHS);
 
+/* ---------- uniforms ---------- */
+{
+const U={
+ home:{n:'Home',d:'Parade white with purple piping and an oversized jester crest across the chest. White cap with a purple brim, white pants with a purple side stripe.',
+   m:[[52,2.8,'Jester cap crest'],[52,22,'Oversized jester crest'],[10,24,'Harlequin diamond sleeves'],[52,41,'Fleur-de-lis buckle'],[24,81,'Harlequin socks'],[19,91,'Fleur-de-lis cleats']]},
+ city:{n:'City (Primary)',d:'Our primary look: black with gold piping, a left-chest jester crest and gold-trimmed numbers. Black cap with a purple brim, black pants with a gold stripe.',
+   m:[[51,2.8,'Jester cap crest'],[63,22,'Left-chest jester crest'],[9,26,'Harlequin diamond sleeves'],[51,41,'Fleur-de-lis buckle'],[20,81,'Harlequin socks'],[18,90,'Fleur-de-lis cleats']]},
+ alt:{n:'Alternate',d:'Royal purple with gold piping and a left-chest jester crest, worn with grey pants and a purple side stripe. Purple cap with a gold brim.',
+   m:[[55,2.8,'Jester cap crest'],[68,22,'Left-chest jester crest'],[9,26,'Harlequin diamond sleeves'],[55,41,'Fleur-de-lis buckle'],[22,81,'Harlequin socks'],[20,91,'Fleur-de-lis cleats']]},
+};
+const ORDER=['home','city','alt'],sec=$('#uniforms'),figs=$$('#ustage .uf');
+figs.forEach(fg=>{const k=fg.dataset.k;fg.querySelector('.umk').innerHTML=U[k].m.map(([x,y,t],i)=>`<button style="left:${x}%;top:${y}%" class="${x>55?'flip':''}" data-n="${i+1}" aria-label="${i+1}: ${t}" tabindex="-1"><span class="tip">${t}</span></button>`).join('')});
+const show=k=>{const i=ORDER.indexOf(k);sec.dataset.u=k;
+  figs.forEach(fg=>{const j=ORDER.indexOf(fg.dataset.k),rel=(j-i+3)%3;fg.className='uf '+(rel===0?'c':rel===1?'r':'l');
+    fg.querySelectorAll('.umk button').forEach(b=>b.tabIndex=rel===0?0:-1);fg.setAttribute('aria-hidden',rel!==0)});
+  $$('.usel button').forEach(b=>b.setAttribute('aria-selected',b.dataset.u===k));
+  $('#uname').textContent=U[k].n;$('#udesc').textContent=U[k].d;
+  $('#ufeat').innerHTML=U[k].m.map(m=>`<li>${m[2]}</li>`).join('')};
+$$('.usel button').forEach(b=>b.onclick=()=>show(b.dataset.u));
+figs.forEach(fg=>fg.addEventListener('click',e=>{if(!fg.classList.contains('c')&&!e.target.closest('.umk'))show(fg.dataset.k)}));
+// link markers and the numbered list
+const hot=(n,on)=>{$$('#ustage .uf.c .umk button').forEach(b=>b.classList.toggle('hot',on&&+b.dataset.n===n));$$('#ufeat li').forEach((l,i)=>l.classList.toggle('hot',on&&i+1===n))};
+$('#ustage').addEventListener('mouseover',e=>{const b=e.target.closest('.umk button');if(b)hot(+b.dataset.n,true)});
+$('#ustage').addEventListener('mouseout',e=>{if(e.target.closest('.umk button'))hot(0,false)});
+$('#ufeat').addEventListener('mouseover',e=>{const l=e.target.closest('li');if(l)hot([...l.parentNode.children].indexOf(l)+1,true)});
+$('#ufeat').addEventListener('mouseleave',()=>hot(0,false));
+$('#upal').innerHTML=[['#2b0940','Midnight purple'],['#622784','Royal purple'],['#da971a','Crown gold'],['#01382c','Bayou green'],['#eae4e8','Parade white'],['#100e0e','Jazz black']].map(([c,n])=>`<li><i style="--c:${c}"></i><span><b>${n}</b>${c.toUpperCase()}</span></li>`).join('');
+show('city');
+}
+
 /* ---------- shop ---------- */
 const shirt=(body,trim,txt,txtc,sleeve)=>`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M70 22L40 30L10 62L30 92L50 80V184H150V80L170 92L190 62L160 30L130 22Q100 44 70 22Z" fill="${body}" stroke="${trim}" stroke-width="4"/>${sleeve?`<path d="M14 66L32 88M186 66L168 88" stroke="${trim}" stroke-width="8"/>`:''}<path d="M70 22Q100 44 130 22" fill="none" stroke="${trim}" stroke-width="6"/><text x="100" y="${sleeve?112:118}" text-anchor="middle" font-family="Graduate" font-size="${txt.length>5?20:30}" fill="${txtc}" stroke="${trim}" stroke-width="1.2">${txt}</text>${sleeve?'<path d="M100 40V184" stroke="'+trim+'" stroke-width="2" stroke-dasharray="1 9"/><circle cx="100" cy="140" r="3" fill="'+trim+'"/>':''}</svg>`;
-const shop=[['Home jersey','Quins green with purple and gold trim, inspired by Quin’s own uniform.',shirt('#0f7a43','#f5b623','QUINS','#5b1f96',1)],['Fan T-shirt','Soft purple tee with the jester mark across the chest.',shirt('#5b1f96','#f5b623','NOLA','#f5b623',0)],['Employee T-shirt','Gold staff tee so fans can always find a helping hand.',shirt('#f5b623','#5b1f96','STAFF','#5b1f96',0)]];
+const shop=[['Authentic jersey','Home, City and Alternate jerseys, as worn on the field. See the uniforms above.',shirt('#100e0e','#da971a','QUINS','#da971a',1)],['Fan T-shirt','Soft purple tee with the jester mark across the chest.',shirt('#5b1f96','#f5b623','NOLA','#f5b623',0)],['Employee T-shirt','Gold staff tee so fans can always find a helping hand.',shirt('#f5b623','#5b1f96','STAFF','#5b1f96',0)]];
 $('#sgrid').innerHTML=shop.map((s,i)=>`<article class="sc rv d${i}"><div class="art">${s[2]}</div><div class="bd"><span class="chip">Concept · final design pending</span><h3 style="margin:10px 0 6px">${s[0]}</h3><p class="note" style="margin:0">${s[1]}</p></div></article>`).join('');
 
 /* ---------- people ---------- */
@@ -301,9 +331,9 @@ $('#qr').innerHTML=`<g fill="#22103a">${q}</g>`;
 
 /* ---------- project hub ---------- */
 const hub=[['Step 1',[['Team basics','#story'],['Team website','#top'],['Team logo','#logos'],['Roster with salary','#roster'],['Stadium seating & pricing','#ballpark']]],
- ['Step 2',[['Schedule (30 games)','#schedule'],['Schedule poster','#schedule'],['Clothing design','#shop'],['Business cards or ticket','#gameday'],['VIP or press pass','#gameday'],['Magazine ad or cover','#gameday']]],
+ ['Step 2',[['Schedule (30 games)','#schedule'],['Schedule poster','#schedule'],['Uniforms (clothing design)','#uniforms'],['Fan & staff shirts','#shop'],['Business cards or ticket','#gameday'],['VIP or press pass','#gameday'],['Magazine ad or cover','#gameday']]],
  ['Step 3',[['Promotion & sponsorship deck','#gameday'],['Pre-game, music mix or Jumbotron','#gameday'],['Ballpark tour & French Quarter','#tour'],['Front office','#front-office']]]];
-$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}">${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='Ballpark tour & French Quarter'||l[0]==='Schedule (30 games)'||l[0]==='Roster with salary'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
+$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}">${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='Ballpark tour & French Quarter'||l[0]==='Schedule (30 games)'||l[0]==='Roster with salary'||l[0]==='Uniforms (clothing design)'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
 
 /* ---------- reveals ---------- */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.15});
