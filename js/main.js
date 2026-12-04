@@ -304,12 +304,12 @@ const U={
    at:{cap:[66,2.8,'r'],crest:[80,22,'r'],sleeve:[3,26,'l'],buckle:[63,41,'r'],socks:[16,81,'l'],cleats:[13,91,'l']}},
 };
 const ORDER=['home','city','alt'],sec=$('#uniforms'),figs=$$('#ustage .uf');
-figs.forEach(fg=>{const at=U[fg.dataset.k].at;fg.querySelector('.umk').innerHTML=SIG.map(([k,t])=>{const[x,y,side]=at[k];return`<div class="pin ${side}" data-d="${k}" style="left:${x}%;top:${y}%"><i class="dot"></i><span class="lead"></span><span class="lbl">${t}</span></div>`}).join('')});
+figs.forEach(fg=>{const at=U[fg.dataset.k].at;fg.querySelector('.umk').innerHTML=SIG.map(([k,t])=>{const[x,y,side]=at[k];return`<div class="upin ${side}" data-d="${k}" style="left:${x}%;top:${y}%"><i class="dot"></i><span class="lead"></span><span class="lbl">${t}</span></div>`}).join('')});
 $('#usig').innerHTML=SIG.map(([k,t])=>`<li><button data-d="${k}" aria-pressed="false">${t}</button></li>`).join('');
 let pinned=null;
 // leader length: reach from the detail to just past the uniform's edge, so the label never sits on the garment
-const place=()=>{const fg=$('#ustage .uf.c');if(!fg)return;const w=fg.clientWidth;fg.querySelectorAll('.pin').forEach(p=>{const x=parseFloat(p.style.left)/100;p.style.setProperty('--len',Math.round((p.classList.contains('r')?(1-x):x)*w+16)+'px')})};
-const showPin=k=>{$$('#ustage .pin').forEach(p=>p.classList.toggle('on',p.dataset.d===k));$$('#usig button').forEach(b=>{b.classList.toggle('on',b.dataset.d===k);b.setAttribute('aria-pressed',b.dataset.d===k&&pinned===k)})};
+const place=()=>{const fg=$('#ustage .uf.c');if(!fg)return;const w=fg.clientWidth;fg.querySelectorAll('.upin').forEach(p=>{const x=parseFloat(p.style.left)/100;p.style.setProperty('--len',Math.round((p.classList.contains('r')?(1-x):x)*w+16)+'px')})};
+const showPin=k=>{$$('#ustage .upin').forEach(p=>p.classList.toggle('on',p.dataset.d===k));$$('#usig button').forEach(b=>{b.classList.toggle('on',b.dataset.d===k);b.setAttribute('aria-pressed',b.dataset.d===k&&pinned===k)})};
 const show=k=>{const i=ORDER.indexOf(k);sec.dataset.u=k;
   figs.forEach(fg=>{const j=ORDER.indexOf(fg.dataset.k),rel=(j-i+3)%3;fg.className='uf '+(rel===0?'c':rel===1?'r':'l');fg.setAttribute('aria-hidden',rel!==0)});
   $$('.usel button').forEach(b=>b.setAttribute('aria-selected',b.dataset.u===k));
