@@ -135,8 +135,70 @@ $('#parkSvg').addEventListener('click',e=>{const t=e.target.closest('.sec');if(t
 $('#parkSvg').addEventListener('keydown',e=>{const t=e.target.closest('.sec');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+t.dataset.i)}});
 pick(3);
 
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;   // small repeatable random for decorations
+/* ---------- ballpark tour: data + abstract placeholder scenes ---------- */
+// Each stop gets an abstract scene until its rendering is uploaded. Drop a webp named after the stop's
+// "img" value into assets/img/ (e.g. render-gate.webp) and it replaces the scene automatically.
+const SC={};
+{const stars=n=>{let s='';seed=11;for(let i=0;i<n;i++)s+=`<circle cx="${f(rnd()*800)}" cy="${f(rnd()*220)}" r="${f(.8+rnd()*1.8)}" fill="#fbf3e4" opacity="${f(.3+rnd()*.6)}"/>`;return s};
+ const arch=(cx,w,top,bot,fill)=>`<path d="M${cx-w/2} ${bot}V${top+w/2}A${w/2} ${w/2} 0 0 1 ${cx+w/2} ${top+w/2}V${bot}Z" fill="${fill}"/>`;
+ // The Gate
+ let pen='';for(let i=0;i<14;i++){const x=i*62+10,y=70+38*Math.sin(Math.PI*(x/800));pen+=`<path d="M${x} ${f(y)}l24 0l-12 30z" fill="${['#f5b623','#0f7a43','#fbf3e4'][i%3]}"/>`}
+ SC.gate=`<rect width="800" height="600" fill="#1d0c31"/>${stars(40)}<path d="M0 70Q400 150 800 70" fill="none" stroke="#f5b623" stroke-width="2"/>${pen}
+  ${arch(400,560,150,540,'#5b1f96')}${arch(400,440,210,540,'#3a1366')}${arch(400,300,280,540,'#f5b623')}${arch(400,220,330,540,'#ffd76a')}
+  <path d="M400 128l24 34-24 34-24-34z" fill="#f5b623"/><rect x="0" y="520" width="800" height="80" fill="#0f7a43"/>
+  ${[300,350,450,500].map(x=>`<rect x="${x-8}" y="470" width="16" height="50" rx="3" fill="#22103a"/><rect x="${x-20}" y="486" width="40" height="5" fill="#22103a"/>`).join('')}
+  ${[120,680].map(x=>`<rect x="${x-6}" y="250" width="12" height="270" fill="#2a1146"/><circle cx="${x}" cy="246" r="20" fill="#f5b623"/><circle cx="${x}" cy="246" r="40" fill="#f5b623" opacity=".18"/>`).join('')}`;
+ // The view from home plate
+ let sky='';seed=5;for(let x=0;x<800;){const w=30+rnd()*50,h=40+rnd()*110;sky+=`<rect x="${f(x)}" y="${f(250-h)}" width="${f(w)}" height="${f(h)}" fill="#2a1146"/>`;x+=w+4}
+ SC.home=`<rect width="800" height="600" fill="#160a24"/>${stars(50)}<circle cx="640" cy="90" r="34" fill="#f5b623"/><circle cx="656" cy="80" r="30" fill="#160a24"/>${sky}
+  <path d="M-60 300Q400 210 860 300V330H-60Z" fill="#f5b623"/><path d="M-60 318Q400 228 860 318V600H-60Z" fill="#0f6b3a"/>
+  ${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${-60+i*130} 600L${-60+i*130+65} 600L400 ${f(250+i*0)}Z" fill="#13804a" opacity="${i%2?0:.5}"/>`).join('')}
+  <path d="M400 640L620 470L400 330L180 470Z" fill="#b5804a"/><path d="M400 600L580 470L400 365L220 470Z" fill="#13804a"/>
+  <path d="M400 640L-80 300M400 640L880 300" stroke="#fbf3e4" stroke-width="4"/><circle cx="400" cy="450" r="16" fill="#b5804a"/>
+  ${[[620,470],[400,330],[180,470]].map(([x,y])=>`<rect x="${x-9}" y="${y-9}" width="18" height="18" fill="#fff" transform="rotate(45 ${x} ${y})"/>`).join('')}
+  ${[90,710].map(x=>`<rect x="${x-4}" y="120" width="8" height="200" fill="#3a1366"/><rect x="${x-26}" y="104" width="52" height="22" rx="4" fill="#fbf3e4"/>`).join('')}`;
+ // Concourse eats
+ const stall=(x,c1,c2)=>{let sc='';for(let i=0;i<6;i++)sc+=`<path d="M${x+i*36} 260a18 18 0 0 0 36 0" fill="${i%2?c2:c1}"/>`;let st='';for(let i=0;i<6;i++)st+=`<rect x="${x+i*36}" y="200" width="36" height="60" fill="${i%2?c2:c1}"/>`;
+   return st+sc+`<rect x="${x}" y="300" width="216" height="140" fill="#2a1146"/><rect x="${x}" y="360" width="216" height="16" fill="#fbf3e4" opacity=".85"/><rect x="${x+18}" y="310" width="180" height="40" rx="6" fill="#140a20"/>`};
+ let bulbs='';for(let i=0;i<=20;i++){const x=i*40,y=120+30*Math.sin(Math.PI*i/20);bulbs+=`<circle cx="${x}" cy="${f(y)}" r="5" fill="#ffd76a"/><circle cx="${x}" cy="${f(y)}" r="14" fill="#ffd76a" opacity=".15"/>`}
+ SC.food=`<rect width="800" height="600" fill="#1d0c31"/><path d="M0 120Q400 180 800 120" fill="none" stroke="#3a1366" stroke-width="2"/>${bulbs}
+  ${stall(40,'#5b1f96','#f5b623')}${stall(292,'#0f7a43','#fbf3e4')}${stall(544,'#f5b623','#5b1f96')}
+  <path d="M0 440H800V600H0Z" fill="#2a1146"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${i*100} 440L${i*100-120} 600" stroke="#3a1366" stroke-width="3"/>`).join('')}`;
+ // French Quarter: balcony seats over left field
+ const lace=(y,w)=>{let d=`M0 ${y}H${w}M0 ${y+50}H${w}`;for(let x=0;x<w;x+=40)d+=`M${x} ${y}V${y+50}M${x} ${y+25}c10-16 20-16 20 0c0 10-10 10-10 4M${x+40} ${y+25}c-10-16-20-16-20 0c0 10 10 10 10 4`;return`<path d="${d}" fill="none" stroke="#1b1b1b" stroke-width="3"/><path d="M0 ${y-4}H${w}" stroke="#1b1b1b" stroke-width="8"/>`};
+ const facade=(x,w,c)=>`<rect x="${x}" y="40" width="${w}" height="460" fill="${c}"/>`+[0,1].map(r=>[0,1,2].map(k=>{const wx=x+20+k*((w-40)/3),ww=(w-40)/3-20,wy=90+r*190;return`<path d="M${f(wx)} ${wy+120}V${wy+ww/2}A${f(ww/2)} ${f(ww/2)} 0 0 1 ${f(wx+ww)} ${wy+ww/2}V${wy+120}Z" fill="#14332a"/><rect x="${f(wx-10)}" y="${wy+10}" width="10" height="110" fill="#0f7a43"/><rect x="${f(wx+ww)}" y="${wy+10}" width="10" height="110" fill="#0f7a43"/>`}).join('')).join('');
+ SC.balc=`<rect width="800" height="600" fill="#0a5530"/>${facade(0,280,'#f2c39a')}${facade(280,260,'#e9a9bf')}${facade(540,260,'#f5d76e')}
+  ${lace(160,800)}${lace(350,800)}${[60,330,600].map(x=>`<circle cx="${x}" cy="150" r="22" fill="#13804a"/><circle cx="${x+30}" cy="148" r="16" fill="#0f7a43"/>`).join('')}
+  <rect x="0" y="500" width="800" height="24" fill="#f5b623"/><rect x="0" y="524" width="800" height="76" fill="#0f6b3a"/>`;
+ // French Quarter: beignet stand (the Jumbo Laces lives here)
+ let aw='';for(let i=0;i<12;i++)aw+=`<rect x="${i*68}" y="0" width="68" height="110" fill="${i%2?'#fbf3e4':'#0f7a43'}"/><path d="M${i*68} 110a34 34 0 0 0 68 0" fill="${i%2?'#fbf3e4':'#0f7a43'}"/>`;
+ SC.beignet=`<rect width="800" height="600" fill="#0a5530"/>${aw}<rect x="0" y="470" width="800" height="130" fill="#5b3a1f"/><rect x="0" y="470" width="800" height="14" fill="#f5b623"/>
+  <svg x="170" y="150" width="460" height="368" viewBox="0 0 400 320" id="beignet" role="img" aria-label="The Jumbo Laces beignet: a giant powdered beignet with red jam piped like baseball stitches">
+   <defs><radialGradient id="dough" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#f1c47a"/><stop offset=".65" stop-color="#d99a45"/><stop offset="1" stop-color="#a8692a"/></radialGradient></defs>
+   <ellipse class="bplate" cx="200" cy="270" rx="190" ry="40"/><ellipse cx="200" cy="270" rx="150" ry="28" fill="#e7dccb"/>
+   <path fill="url(#dough)" d="M78 92Q66 46 130 50Q200 30 276 50Q340 44 336 100Q356 160 334 214Q340 262 272 256Q200 274 128 258Q62 264 68 208Q46 150 78 92Z"/>
+   <g id="sugar" fill="#fff"></g><g id="laces" fill="none" stroke="#d0183f" stroke-linecap="round"></g></svg>`;
+ // French Quarter: second-line plaza
+ const para=(x,y,r,c,rot)=>{let sc='';for(let i=0;i<6;i++){const a0=Math.PI+i*Math.PI/6,a1=a0+Math.PI/6;sc+=`<path d="M${x} ${y}L${f(x+r*Math.cos(a0))} ${f(y+r*Math.sin(a0))}A${r} ${r} 0 0 1 ${f(x+r*Math.cos(a1))} ${f(y+r*Math.sin(a1))}Z" fill="${c[i%2]}"/>`}
+   return`<g transform="rotate(${rot} ${x} ${y})">${sc}<path d="M${x} ${y}V${y+r*1.3}" stroke="#1b1b1b" stroke-width="4"/><path d="M${x} ${y+r*1.3}q0 12 -10 12" fill="none" stroke="#1b1b1b" stroke-width="4"/></g>`};
+ let conf='';seed=21;for(let i=0;i<60;i++){const x=rnd()*800,y=rnd()*600,s=4+rnd()*8;conf+=`<rect x="${f(x)}" y="${f(y)}" width="${f(s)}" height="${f(s)}" fill="${['#5b1f96','#f5b623','#fbf3e4','#d0183f'][i%4]}" transform="rotate(45 ${f(x)} ${f(y)})"/>`}
+ let beads='';for(let i=0;i<=26;i++){const t=i/26,x=60+t*680,y=470+60*Math.sin(Math.PI*t);beads+=`<circle cx="${f(x)}" cy="${f(y)}" r="9" fill="${['#5b1f96','#0f7a43','#f5b623'][i%3]}"/>`}
+ SC.plaza=`<rect width="800" height="600" fill="#0a5530"/>${[380,300,220,140].map((r,i)=>`<circle cx="400" cy="600" r="${r}" fill="none" stroke="${i%2?'#f5b623':'#fbf3e4'}" stroke-width="3" stroke-dasharray="14 12" opacity=".5"/>`).join('')}
+  ${conf}${para(190,250,110,['#5b1f96','#f5b623'],-12)}${para(420,190,130,['#fbf3e4','#0f7a43'],6)}${para(630,270,100,['#f5b623','#d0183f'],14)}${beads}`;
+}
+const TOUR=[
+ {mode:'park',scene:'gate',img:'render-gate',t:'The Gate',x:'Fans walk in under a gold archway in Harlequins purple, with pennants overhead and the brass band warming up. Will call and the team store sit just inside.',c:['Main entry','Will call','Team store']},
+ {mode:'park',scene:'home',img:'render-home-plate',t:'The View from Home',x:'From behind the plate the whole park opens up: the infield, the outfield wall and the New Orleans skyline beyond center field.',c:['Home Plate Club','Lower Bowl','Skyline view']},
+ {mode:'park',scene:'food',img:'render-concourse',t:'Concourse Eats',x:'A ring of stands around the main concourse serving New Orleans ballpark food next to the classics. Vendors and full menu to be announced.',c:['Food & drink','Main concourse','Menu TBA']},
+ {mode:'fq',scene:'balc',img:'render-fq-balconies',t:'Balcony Seats',x:'Iron-lace balconies hang over the left field wall, with rail-side tables and a view straight down the line. Priced at the Average tier.',c:['Left field','Rail-side tables','Average tier']},
+ {mode:'fq',scene:'beignet',img:'render-fq-beignets',t:'The Jumbo Laces',x:'Our ballpark signature: a beignet the size of a catcher’s mitt, buried in powdered sugar, with strawberry jam piped across the top like baseball stitches.',c:['The Jumbo Laces','Classic beignets','Bases-loaded bag','Café au lait','Prices TBA']},
+ {mode:'fq',scene:'plaza',img:'render-fq-plaza',t:'Second-Line Plaza',x:'Mid-game the brass band leads a second line around the plaza: parasols up, beads flying, and the whole section on its feet.',c:['Brass band','Second-line 7th','Beads']},
+];
+$('#tslides').innerHTML=TOUR.map((s,i)=>`<div class="ts${i?'':' on'}" data-i="${i}" aria-hidden="${i?'true':'false'}"><svg class="scene" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" ${s.scene==='beignet'?'':'aria-hidden="true"'}>${SC[s.scene]}</svg></div>`).join('');
+
 /* ---------- beignet ---------- */
-let sg='',seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let sg='';seed=7;
 for(let i=0;i<260;i++){const x=90+rnd()*230,y=62+rnd()*185;sg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.8+rnd()*2.6).toFixed(1)}" opacity="${(.55+rnd()*.45).toFixed(2)}"/>`}
 $('#sugar').innerHTML=sg;
 const L=$('#laces');const seams=['M150 66Q104 154 150 242','M250 66Q296 154 250 242'];
@@ -145,6 +207,45 @@ seams.forEach(d=>{const p=mk(d,1.5,'dr2');p.setAttribute('stroke','#b0213f');p.s
   for(let k=0;k<N;k++){const at=len*(k+.5)/N,a=p.getPointAtLength(at),b=p.getPointAtLength(Math.min(len,at+1)),m=Math.hypot(b.x-a.x,b.y-a.y)||1,tx=(b.x-a.x)/m,ty=(b.y-a.y)/m,nx=-ty,ny=tx;
     const tip=[a.x+tx*2.5,a.y+ty*2.5],l=[a.x-tx*3.5+nx*8,a.y-ty*3.5+ny*8],r=[a.x-tx*3.5-nx*8,a.y-ty*3.5-ny*8];
     mk(`M${P(...l)}L${P(...tip)}L${P(...r)}`,3.6,'dr2',(k+.5)/N)}});
+
+/* ---------- ballpark tour: rotation ---------- */
+{
+const tour=$('#tour'),slides=$$('#tslides .ts'),N=TOUR.length,DUR=6500;
+const laceEls=$$('#laces .dr2'),trail=$('#trail');
+let cur=0,paused=false,hover=false,visible=false,elapsed=0,last=performance.now();
+// rendering slots: if assets/img/<img>.webp exists it covers the abstract scene
+TOUR.forEach((s,i)=>{const t=new Image();t.onload=()=>{const im=document.createElement('img');im.className='rimg';im.src=t.src;im.alt=s.t+' rendering';slides[i].appendChild(im);s.has=1;if(i===cur)$('#tstage').classList.add('hasimg')};t.src=new URL(`assets/img/${s.img}.webp`,location.href).href});
+const drawTrail=()=>{const W=Math.max(1,Math.round(trail.clientWidth)),H=58;let d=`M0 10H${W}M0 50H${W}`;for(let x=0;x<W;x+=34)d+=`M${x} 10V50M${x} 30c8-12 16-12 16 0c0 8-8 8-8 3M${x+34} 30c-8-12-16-12-16 0c0 8 8 8 8 3`;
+  trail.setAttribute('viewBox',`0 0 ${W} ${H}`);trail.innerHTML=`<path d="${d}" fill="none" stroke="#f5b623" stroke-width="2.5"/><rect x="0" y="4" width="${W}" height="7" fill="#f5b623"/>`};
+new ResizeObserver(drawTrail).observe(trail);
+const lace=on=>laceEls.forEach(s=>{const k=+(s.dataset.k||0);s.style.transition=on?`stroke-dashoffset ${s.dataset.k?'.3s':'.9s'} ${on?(s.dataset.k?.5+k*1.4:.2):0}s`:'none';s.style.strokeDashoffset=on?0:1});
+const render=()=>{const s=TOUR[cur],inMode=TOUR.filter(t=>t.mode===s.mode),k=inMode.indexOf(s);
+  tour.dataset.mode=s.mode;
+  $$('.modes button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===s.mode));
+  $('#tkick').textContent=`${s.mode==='park'?'The Ballpark':'The French Quarter'} · stop ${k+1} of ${inMode.length}`;
+  $('#ttitle').textContent=s.t;$('#ttext').textContent=s.x;$('#tchips').innerHTML=s.c.map(c=>`<li>${c}</li>`).join('');
+  $('#tcount').textContent=`${String(cur+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}`;
+  $('#tdots').innerHTML=inMode.map(t=>{const i=TOUR.indexOf(t);return`<button aria-label="Show ${t.t}" ${i===cur?'aria-current="true"':''} data-i="${i}"><i></i></button>`}).join('');
+  $('#tstage').classList.toggle('hasimg',!!s.has);
+  lace(s.scene==='beignet'&&!s.has||RM)};
+const go=i=>{i=(i+N)%N;if(i===cur)return;const old=slides[cur],nw=slides[i];
+  slides.forEach(el=>{if(el!==old&&el!==nw){el.classList.add('snap');el.classList.remove('on','was');el.setAttribute('aria-hidden','true')}});
+  old.classList.remove('on');old.classList.add('was');old.setAttribute('aria-hidden','true');
+  nw.classList.remove('snap','was');void nw.offsetWidth;nw.classList.add('on');nw.setAttribute('aria-hidden','false');
+  setTimeout(()=>{if(!old.classList.contains('on')){old.classList.add('snap');old.classList.remove('was')}},1050);
+  cur=i;elapsed=0;render()};
+$('#tprev').onclick=()=>go(cur-1);$('#tnext').onclick=()=>go(cur+1);
+$('#tdots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$$('.modes button').forEach(b=>b.onclick=()=>go(TOUR.findIndex(t=>t.mode===b.dataset.mode)));
+const pb=$('#tplay');pb.onclick=()=>{paused=!paused;pb.textContent=paused?'Play':'Pause';pb.setAttribute('aria-label',paused?'Play the tour':'Pause the tour');pb.setAttribute('aria-pressed',paused)};
+tour.addEventListener('mouseenter',()=>hover=true);tour.addEventListener('mouseleave',()=>hover=false);
+tour.addEventListener('focusin',()=>hover=true);tour.addEventListener('focusout',()=>hover=false);
+tour.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&TOUR[cur].scene==='beignet')lace(true)},{threshold:.35}).observe($('#tstage'));
+if(RM){paused=true;pb.textContent='Play';pb.setAttribute('aria-pressed','true')}
+const tick=now=>{const dt=now-last;last=now;if(!paused&&!hover&&visible){elapsed+=dt;if(elapsed>=DUR)go(cur+1)}$('#tbar').style.width=Math.min(100,elapsed/DUR*100)+'%';requestAnimationFrame(tick)};
+render();requestAnimationFrame(tick);
+}
 
 /* ---------- schedule ---------- */
 // Opening 30-game stretch (10 three-game series). Each card is themed in the opponent's colours:
@@ -201,8 +302,8 @@ $('#qr').innerHTML=`<g fill="#22103a">${q}</g>`;
 /* ---------- project hub ---------- */
 const hub=[['Step 1',[['Team basics','#story'],['Team website','#top'],['Team logo','#logos'],['Roster with salary','#roster'],['Stadium seating & pricing','#ballpark']]],
  ['Step 2',[['Schedule (30 games)','#schedule'],['Schedule poster','#schedule'],['Clothing design','#shop'],['Business cards or ticket','#gameday'],['VIP or press pass','#gameday'],['Magazine ad or cover','#gameday']]],
- ['Step 3',[['Promotion & sponsorship deck','#gameday'],['Pre-game, music mix or Jumbotron','#gameday'],['French Quarter & beignets','#french-quarter'],['Front office','#front-office']]]];
-$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}">${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='French Quarter & beignets'||l[0]==='Schedule (30 games)'||l[0]==='Roster with salary'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
+ ['Step 3',[['Promotion & sponsorship deck','#gameday'],['Pre-game, music mix or Jumbotron','#gameday'],['Ballpark tour & French Quarter','#tour'],['Front office','#front-office']]]];
+$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}">${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='Ballpark tour & French Quarter'||l[0]==='Schedule (30 games)'||l[0]==='Roster with salary'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
 
 /* ---------- reveals ---------- */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.15});
@@ -210,7 +311,7 @@ $$('.rv').forEach(e=>{if(!e.closest('.hero')||seen||RM)rvIO.observe(e)});
 
 /* ---------- scroll engine ---------- */
 const par=$$('[data-speed]'),chaps=$$('.chap'),bars=$$('#prog b'),lays=[0,1,2,3].map(i=>$('#L'+i));
-const story=$('#story'),bfig=$('#bfig'),park=$('#parkSvg'),iron=$('#iron');
+const story=$('#story'),park=$('#parkSvg'),iron=$('#iron');
 const prog=el=>{const r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight*.55+r.height*.5))};
 let cur=-1,tick=false;
 function frame(){tick=false;const y=scrollY;
@@ -218,12 +319,10 @@ function frame(){tick=false;const y=scrollY;
   if(innerWidth>820){const r=story.getBoundingClientRect(),tot=story.offsetHeight-innerHeight,p=clamp(-r.top/tot),i=Math.min(3,Math.floor(p*4));
     bars.forEach((b,k)=>b.style.setProperty('--p',clamp(p*4-k)));
     if(i!==cur){cur=i;chaps.forEach((c,k)=>c.classList.toggle('on',k===i));lays.forEach((l,k)=>{l.classList.toggle('on',k===i);l.setAttribute('opacity',k===i?1:0)})}}
-  const bp=RM?1:prog(bfig);$$('#laces .dr2').forEach(s=>{const k=+(s.dataset.k||0);s.style.strokeDashoffset=s.dataset.k?(bp>k*.8+.15?0:1):1-clamp(bp*1.2)});
   const pp=RM?1:prog(park);$$('#parkSvg .dr2').forEach(s=>s.style.strokeDashoffset=1-clamp(pp*1.3));
   const ipath=$('#ironPath');if(ipath)ipath.style.strokeDashoffset=RM?0:1-clamp(prog(iron)*1.4);
   if(!hs.classList.contains('native')){const r=hs.getBoundingClientRect(),tot=hs.offsetHeight-innerHeight,p=clamp(-r.top/tot);track.style.transform=`translateX(${-p*(track.scrollWidth-innerWidth)}px)`;$('#sbar').style.width=p*100+'%'}
 }
-$$('#laces path[data-k]').forEach(s=>s.style.transition='stroke-dashoffset .35s');
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
 addEventListener('resize',frame);frame();
 }
