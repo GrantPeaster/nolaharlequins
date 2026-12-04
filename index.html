@@ -7,7 +7,7 @@
 <meta name="description" content="Official site of the New Orleans Harlequins, Major League Baseball on the bayou.">
 <link rel="icon" href="assets/img/logo.webp">
 <link rel="preload" href="assets/fonts/graduate-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=18">
+<link rel="stylesheet" href="css/styles.css?v=19">
 </head>
 <body class="locked">
 
@@ -46,7 +46,7 @@
     <a class="brand" href="#top"><img src="assets/img/logo.webp" alt="Harlequins logo">Harlequins</a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="main" id="nav">
-      <a href="#story">Club</a><a href="#logos">Logo</a><a href="#roster">Roster</a><a href="#ballpark">Tickets</a><a href="#tour">Ballpark tour</a><a href="#schedule">Schedule</a><a href="#shop">Shop</a><a href="#gameday">Game day</a><a href="#front-office">Front office</a>
+      <a href="#story">Club</a><a href="#logos">Logo</a><a href="#roster">Roster</a><a href="#ballpark">Tickets</a><a href="#tour">Ballpark tour</a><a href="#schedule">Schedule</a><a href="#uniforms">Uniforms</a><a href="#shop">Shop</a><a href="#gameday">Game day</a><a href="#front-office">Front office</a>
     </nav>
     <a class="btn solid" href="#ballpark">Tickets</a>
   </div>
@@ -214,6 +214,40 @@
   </div>
 </section>
 
+<!-- UNIFORMS -->
+<section class="band unis" id="uniforms" data-u="city">
+  <div class="ubg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap ugrid">
+    <div class="ucopy">
+      <div class="lab rv">Uniforms</div>
+      <h2 class="rv">Dressed for Carnival</h2>
+      <p class="lead rv">Three uniforms, one jester. Harlequin diamonds run down every sleeve and sock, a fleur-de-lis holds the belt, and Quin's crest leads the way.</p>
+      <div class="usel rv d1" role="tablist" aria-label="Choose a uniform">
+        <button role="tab" data-u="home" aria-selected="false"><i style="--a:#eae4e8;--b:#622784"></i><span><b>Home</b>Parade white</span></button>
+        <button role="tab" data-u="city" aria-selected="true"><i style="--a:#100e0e;--b:#da971a"></i><span><b>City</b>Primary</span></button>
+        <button role="tab" data-u="alt" aria-selected="false"><i style="--a:#622784;--b:#da971a"></i><span><b>Alternate</b>Royal purple</span></button>
+      </div>
+      <div class="uinfo rv d2" aria-live="polite">
+        <h3 id="uname"></h3>
+        <p id="udesc"></p>
+        <ol class="ufeat" id="ufeat"></ol>
+      </div>
+    </div>
+    <div class="ustage rv" id="ustage">
+      <div class="uspot" aria-hidden="true"></div>
+      <figure class="uf" data-k="home"><img src="assets/img/uniform-home.webp" alt="Home uniform: white jersey with purple piping and oversized jester crest, harlequin diamond sleeves, white pants and harlequin socks, white cap with purple brim"><div class="umk" aria-hidden="true"></div></figure>
+      <figure class="uf" data-k="city"><img src="assets/img/uniform-city.webp" alt="City uniform: black jersey with gold piping and left-chest jester crest, harlequin sleeves, black pants with gold stripe, black cap with purple brim"><div class="umk" aria-hidden="true"></div></figure>
+      <figure class="uf" data-k="alt"><img src="assets/img/uniform-alt.webp" alt="Alternate uniform: royal purple jersey with gold piping, grey pants with purple stripe, harlequin socks, purple cap with gold brim"><div class="umk" aria-hidden="true"></div></figure>
+    </div>
+  </div>
+  <div class="wrap udet">
+    <figure class="ud rv"><img src="assets/img/uniform-detail-cap.webp" alt="Close-up of the purple cap with gold brim and embroidered jester crest" loading="lazy"><figcaption><b>The cap</b>Embroidered jester crest, gold brim on the alternate</figcaption></figure>
+    <figure class="ud rv d1"><img src="assets/img/uniform-detail-chest.webp" alt="Close-up of the jester crest patch and gold piping on the black City jersey" loading="lazy"><figcaption><b>The crest</b>Raised jester patch with gold piping</figcaption></figure>
+    <figure class="ud tall rv d2"><img src="assets/img/uniform-detail-sock.webp" alt="Close-up of the purple and gold harlequin diamond sock" loading="lazy"><figcaption><b>The socks</b>Purple and gold harlequin knit</figcaption></figure>
+    <div class="upal rv d2"><b>Team colours</b><ul id="upal"></ul></div>
+  </div>
+</section>
+
 <!-- SHOP -->
 <section class="band shop" id="shop">
   <div class="wrap">
@@ -267,6 +301,6 @@
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/main.js?v=18"></script>
+<script src="js/main.js?v=19"></script>
 </body>
 </html>
