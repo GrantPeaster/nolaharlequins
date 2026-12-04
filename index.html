@@ -7,7 +7,7 @@
 <meta name="description" content="Official site of the New Orleans Harlequins, Major League Baseball on the bayou.">
 <link rel="icon" href="assets/img/logo.webp">
 <link rel="preload" href="assets/fonts/graduate-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=17">
+<link rel="stylesheet" href="css/styles.css?v=18">
 </head>
 <body class="locked">
 
@@ -46,7 +46,7 @@
     <a class="brand" href="#top"><img src="assets/img/logo.webp" alt="Harlequins logo">Harlequins</a>
     <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="main" id="nav">
-      <a href="#story">Club</a><a href="#logos">Logo</a><a href="#roster">Roster</a><a href="#ballpark">Tickets</a><a href="#french-quarter">French Quarter</a><a href="#schedule">Schedule</a><a href="#shop">Shop</a><a href="#gameday">Game day</a><a href="#front-office">Front office</a>
+      <a href="#story">Club</a><a href="#logos">Logo</a><a href="#roster">Roster</a><a href="#ballpark">Tickets</a><a href="#tour">Ballpark tour</a><a href="#schedule">Schedule</a><a href="#shop">Shop</a><a href="#gameday">Game day</a><a href="#front-office">Front office</a>
     </nav>
     <a class="btn solid" href="#ballpark">Tickets</a>
   </div>
@@ -165,36 +165,37 @@
   </div>
 </section>
 
-<!-- FRENCH QUARTER -->
-<section class="band fq" id="french-quarter">
+<!-- BALLPARK TOUR -->
+<section class="band tour" id="tour" data-mode="park">
   <div class="wrap">
     <svg class="iron" id="iron" aria-hidden="true"></svg>
-    <div class="fqtop">
-      <div><div class="lab rv">Left field plaza</div><h2 class="rv">The French Quarter</h2></div>
-      <div class="rv d1"><p class="lead" style="color:#d9f0e2">A whole section of the ballpark dressed like the Vieux Carré: iron-lace balconies over the outfield wall, gas-lamp lanterns, a brass band on the concourse, and powdered sugar on everything.</p>
-        <div class="feat"><div><b>Balcony seats</b>Rail-side tables over left field</div><div><b>Second-line 7th</b>A parade around the plaza mid-game</div><div><b>Beignet stand</b>Fresh from the fryer all game long</div></div></div>
-    </div>
-    <div class="fqg">
-      <div class="bfig rv" id="bfig">
-        <svg viewBox="0 0 400 320" id="beignet" aria-label="The Jumbo Laces beignet: a giant powdered beignet with red jam piped like baseball stitches">
-          <defs><radialGradient id="dough" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#f1c47a"/><stop offset=".65" stop-color="#d99a45"/><stop offset="1" stop-color="#a8692a"/></radialGradient></defs>
-          <ellipse class="plate" cx="200" cy="270" rx="190" ry="40"/>
-          <ellipse cx="200" cy="270" rx="150" ry="28" fill="#e7dccb"/>
-          <path fill="url(#dough)" d="M78 92Q66 46 130 50Q200 30 276 50Q340 44 336 100Q356 160 334 214Q340 262 272 256Q200 274 128 258Q62 264 68 208Q46 150 78 92Z"/>
-          <g id="sugar" fill="#fff"></g>
-          <g id="laces" fill="none" stroke="#d0183f" stroke-linecap="round"></g>
-        </svg>
+    <div class="thead">
+      <div><div class="lab rv">Ballpark tour</div><h2 class="rv">Step inside the park</h2>
+        <p class="lead rv">Walk through the gate, take in the view from home plate, then head out to left field for the French Quarter. The tour rotates on its own, or pick a stop.</p></div>
+      <div class="modes rv d1" role="tablist" aria-label="Choose a part of the ballpark">
+        <button role="tab" id="tab-park" aria-selected="true" aria-controls="tstage" data-mode="park"><b>The Ballpark</b><span>Main stadium areas</span></button>
+        <button role="tab" id="tab-fq" aria-selected="false" aria-controls="tstage" data-mode="fq"><b>The French Quarter</b><span>Our left field specialty section</span></button>
       </div>
-      <div>
-        <div class="lab rv">Ballpark signature</div>
-        <h3 class="rv" style="font-size:clamp(32px,4vw,48px)">The Jumbo Laces</h3>
-        <p class="lead rv" style="color:#d9f0e2">A beignet the size of a catcher's mitt, buried in powdered sugar, with strawberry jam piped across the top in the red double-stitch of a baseball. Scroll and watch it get its laces.</p>
-        <ul class="menuL rv d1">
-          <li class="star"><strong>The Jumbo Laces</strong><em>Price TBA</em><span>Giant beignet, jam stitching, powdered sugar. Built to share (or not).</span></li>
-          <li><strong>Classic beignets</strong><em>Price TBA</em><span>Three square, hot and sugared the New Orleans way.</span></li>
-          <li><strong>Bases-loaded bag</strong><em>Price TBA</em><span>A paper sack of bite-size beignets for the whole row.</span></li>
-          <li><strong>Café au lait</strong><em>Price TBA</em><span>Hot or frozen, the beignet's best friend.</span></li>
-        </ul>
+    </div>
+    <div class="tgrid">
+      <div class="tstage rv" id="tstage" role="tabpanel" aria-roledescription="carousel" aria-label="Ballpark areas">
+        <div id="tslides"></div>
+        <svg class="trail" id="trail" aria-hidden="true"></svg>
+        <span class="tsoon">Rendering coming soon</span>
+        <span class="tcount" id="tcount">01 / 06</span>
+      </div>
+      <div class="tinfo rv d1">
+        <div class="tkick" id="tkick"></div>
+        <h3 id="ttitle"></h3>
+        <p class="lead" id="ttext"></p>
+        <ul class="tchips" id="tchips"></ul>
+        <div class="tnav">
+          <button class="tbtn" id="tprev" aria-label="Previous area">&larr;</button>
+          <div class="tdots" id="tdots"></div>
+          <button class="tbtn" id="tnext" aria-label="Next area">&rarr;</button>
+          <button class="tbtn tplay" id="tplay" aria-label="Pause the tour" aria-pressed="false">Pause</button>
+        </div>
+        <div class="tbar"><i id="tbar"></i></div>
       </div>
     </div>
   </div>
@@ -266,6 +267,6 @@
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/main.js?v=17"></script>
+<script src="js/main.js?v=18"></script>
 </body>
 </html>
