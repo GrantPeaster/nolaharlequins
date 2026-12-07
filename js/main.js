@@ -92,7 +92,8 @@ const CAP=223e6,money=v=>'$'+v.toLocaleString('en-US');
 // e.g. player-wheeler.webp, player-diaz.webp, player-rodriguez.webp. It fills that card automatically.
 const POS={SP:'Starting pitcher',RP:'Relief pitcher',C:'Catcher','1B':'First base','2B':'Second base',SS:'Shortstop','3B':'Third base',OF:'Outfield',DH:'Designated hitter',HC:'Head coach'};
 const slug=r=>r.l.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const GROUPS=[['Starting rotation',r=>r.p==='SP'],['Bullpen',r=>r.p==='RP'],['Catcher',r=>r.g==='C'&&!r.b],['Infield',r=>r.g==='IF'&&!r.b],['Outfield & DH',r=>r.g==='OF'&&!r.b],['Bench',r=>r.b],['Manager',r=>r.g==='ST']];
+// bench players stay in their position group (starters first), marked with their Bench tag
+const GROUPS=[['Starting rotation',r=>r.p==='SP'],['Bullpen',r=>r.p==='RP'],['Catchers',r=>r.g==='C'],['Infield',r=>r.g==='IF'],['Outfield & DH',r=>r.g==='OF'],['Manager',r=>r.g==='ST']];
 const SIL='<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M14 220c4-52 38-76 86-76s82 24 86 76z" fill="#5a2a8c"/><rect x="88" y="122" width="24" height="26" fill="#4d2479"/><circle cx="100" cy="100" r="31" fill="#5a2a8c"/><path d="M68 94c0-26 14-42 32-42s32 16 32 42z" fill="#6c34a6"/><path d="M64 92h78l16 7H62z" fill="#6c34a6"/><path d="M86 146h28l-14 20z" fill="#3a1569"/></svg>';
 const card=r=>`<article class="pc${r.b?' bench':''}"><div class="pcimg"><img src="assets/img/player-${slug(r)}.webp" alt="${r.f} ${r.l}">${SIL}<span class="ini" aria-hidden="true">${r.f[0]}${r.l[0]}</span></div>
   <span class="pos" title="${POS[r.p]}">${r.p}</span>${r.b?'<span class="bn">Bench</span>':''}
