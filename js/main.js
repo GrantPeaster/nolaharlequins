@@ -88,7 +88,20 @@ const R=[
  ['Dave','Roberts','HC','ST',"5'10\"",180,8100000],
 ].map(([f,l,p,g,h,w,s,b])=>({f,l,p,g,h,w,s,b:!!b}));
 const CAP=223e6,money=v=>'$'+v.toLocaleString('en-US');
-const drawRoster=f=>{$('#rbody').innerHTML=R.filter(r=>f==='all'||(f==='B'?r.b:r.g===f)).map(r=>`<tr${r.b?' class="bench"':''}><td><span class="pos" title="${r.p==='HC'?'Head coach':r.p}">${r.p}</span>${r.b?'<span class="bn">Bench</span>':''}${r.p==='HC'?'<span class="bn">Head coach</span>':''}</td><td>${r.f}</td><td><b>${r.l}</b></td><td class="num">${r.h}</td><td class="num">${r.w} lbs</td><td class="num">${money(r.s)}</td></tr>`).join('')};
+// Player photos: put a portrait webp in assets/img/ named player-<last name>.webp (lowercase, no accents),
+// e.g. player-wheeler.webp, player-diaz.webp, player-rodriguez.webp. It fills that card automatically.
+const POS={SP:'Starting pitcher',RP:'Relief pitcher',C:'Catcher','1B':'First base','2B':'Second base',SS:'Shortstop','3B':'Third base',OF:'Outfield',DH:'Designated hitter',HC:'Head coach'};
+const slug=r=>r.l.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const GROUPS=[['Starting rotation',r=>r.p==='SP'],['Bullpen',r=>r.p==='RP'],['Catcher',r=>r.g==='C'&&!r.b],['Infield',r=>r.g==='IF'&&!r.b],['Outfield & DH',r=>r.g==='OF'&&!r.b],['Bench',r=>r.b],['Manager',r=>r.g==='ST']];
+const SIL='<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M14 220c4-52 38-76 86-76s82 24 86 76z" fill="#5a2a8c"/><rect x="88" y="122" width="24" height="26" fill="#4d2479"/><circle cx="100" cy="100" r="31" fill="#5a2a8c"/><path d="M68 94c0-26 14-42 32-42s32 16 32 42z" fill="#6c34a6"/><path d="M64 92h78l16 7H62z" fill="#6c34a6"/><path d="M86 146h28l-14 20z" fill="#3a1569"/></svg>';
+const card=r=>`<article class="pc${r.b?' bench':''}"><div class="pcimg"><img src="assets/img/player-${slug(r)}.webp" alt="${r.f} ${r.l}">${SIL}<span class="ini" aria-hidden="true">${r.f[0]}${r.l[0]}</span></div>
+  <span class="pos" title="${POS[r.p]}">${r.p}</span>${r.b?'<span class="bn">Bench</span>':''}
+  <div class="pcb"><div class="pcf">${r.f}</div><h3>${r.l}</h3><div class="pcp">${POS[r.p]}</div>
+  <dl class="pcs"><div><dt>Height</dt><dd>${r.h}</dd></div><div><dt>Weight</dt><dd>${r.w} lbs</dd></div><div class="sal"><dt>Salary</dt><dd>${money(r.s)}</dd></div></dl></div></article>`;
+const drawRoster=f=>{const list=R.filter(r=>f==='all'||(f==='B'?r.b:r.g===f));
+  $('#rgrid').innerHTML=f==='all'?GROUPS.map(([t,fn])=>{const g=R.filter(fn);return`<h3 class="rhead">${t}<span>${g.length}</span></h3>`+g.map(card).join('')}).join(''):list.map(card).join('');
+  $('#rcount').textContent=f==='all'?`${R.length-1} players and a head coach`:`${list.length} shown`;
+  $$('#rgrid .pcimg img').forEach(im=>{const ok=()=>im.parentNode.classList.add('has');if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',()=>im.remove())}})};
 drawRoster('all');
 {const tot=R.reduce((a,r)=>a+r.s,0);$('#rtotal').textContent=money(tot);$('#payroll').textContent='$'+(tot/1e6).toFixed(1)+'M';$('#caproom').textContent=tot<=CAP?`${money(CAP-tot)} under the cap`:`${money(tot-CAP)} over the cap`;
  const capIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){$('#capbar').style.setProperty('--w',Math.min(100,tot/CAP*100)+'%');capIO.disconnect()}},{threshold:.4});capIO.observe($('#capbar'));}
