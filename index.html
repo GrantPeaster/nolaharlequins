@@ -7,7 +7,7 @@
 <meta name="description" content="Official site of the New Orleans Harlequins, Major League Baseball on the bayou.">
 <link rel="icon" href="assets/img/logo.webp">
 <link rel="preload" href="assets/fonts/graduate-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=22">
+<link rel="stylesheet" href="css/styles.css?v=23">
 </head>
 <body class="locked">
 
@@ -133,11 +133,8 @@
     <div class="tabs" role="group" aria-label="Filter roster">
       <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="P">Pitchers</button><button aria-pressed="false" data-f="C">Catchers</button><button aria-pressed="false" data-f="IF">Infield</button><button aria-pressed="false" data-f="OF">Outfield & DH</button><button aria-pressed="false" data-f="B">Bench</button><button aria-pressed="false" data-f="ST">Coach</button>
     </div>
-    <div class="tw"><table>
-      <thead><tr><th>Pos</th><th>First name</th><th>Last name</th><th class="num">Height</th><th class="num">Weight</th><th class="num">Salary</th></tr></thead>
-      <tbody id="rbody"></tbody>
-      <tfoot><tr><td colspan="5">Team total</td><td class="num" id="rtotal">$0</td></tr></tfoot>
-    </table></div>
+    <div class="rgrid" id="rgrid"></div>
+    <div class="rtot"><span id="rcount"></span><span>Team total <b id="rtotal">$0</b></span></div>
   </div>
 </section>
 
@@ -303,6 +300,6 @@
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/main.js?v=22"></script>
+<script src="js/main.js?v=23"></script>
 </body>
 </html>
