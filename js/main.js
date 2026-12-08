@@ -40,21 +40,54 @@ const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('
 $$('main section[id]').forEach(s=>navIO.observe(s));
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pending]');if(a){e.preventDefault();toast('Link coming soon: upload pending')}});
 
+/* ---------- hero: harlequin mosaic ---------- */
+{
+const cv=$('#hmos'),cx=cv.getContext('2d'),hero=$('.hero'),art=$('.hart');
+const PAL=['#5b1f96','#3a1366','#0f7a43','#f5b623','#fbf3e4','#2a0d45'];
+let W=0,H=0,DPR=1,tiles=[],px=-1e4,py=-1e4,tx=0,ty=0,run=true;
+const build=()=>{DPR=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*DPR;cv.height=H*DPR;
+  const s=W<700?44:62,hw=s/2,hh=s*.75;tiles=[];let sd=17;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const fx=W<820?W*.5:W*.72,fy=W<820?H*.22:H*.5;
+  for(let j=-1;j*hh<H+hh;j++)for(let i=-1;i*s<W+s;i++){const x=i*s+(j%2?hw:0),y=j*hh;
+    const d=Math.hypot((x-fx)/W,(y-fy)/H),focus=Math.max(0,1-d*2.2),v=r();
+    let c=v<.5?5:v<.72?1:v<.86?0:v<.94?2:v<.985?3:4;if(focus<.15&&c>2)c=1;
+    tiles.push({x,y,c,f:focus,p:r()*6.28})}
+  tiles.hw=hw;tiles.hh=hh;draw(performance.now())};
+const draw=t=>{cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);const hw=tiles.hw,hh=tiles.hh,T=t/1000;
+  // a band of light sweeps left to right every ~9s, leaning slightly so it reads as a wave
+  const span=W*1.3,pos=((T*W*.2)%span)-W*.22;
+  for(const k of tiles){const dx=k.x+(k.y-H/2)*.35-pos,band=Math.exp(-(dx*dx)/(2*(W*.11)**2));
+    const ripple=.5+.5*Math.sin(T*1.4-k.x*.012+k.p);                          // small shimmer so tiles don't light all at once
+    const near=Math.max(0,1-Math.hypot(k.x-px,k.y-py)/220);
+    let a=.05+k.f*.22+band*(.35+.6*ripple)*(k.c===5?.55:1)+near*.5;if(RM)a=.06+k.f*.6;
+    const sc=.9+near*.08;cx.globalAlpha=Math.min(1,a);cx.fillStyle=PAL[k.c];
+    cx.beginPath();cx.moveTo(k.x,k.y-hh*sc);cx.lineTo(k.x+hw*sc,k.y);cx.lineTo(k.x,k.y+hh*sc);cx.lineTo(k.x-hw*sc,k.y);cx.closePath();cx.fill()}
+  cx.globalAlpha=1};
+const loop=t=>{if(run)draw(t);if(!RM)requestAnimationFrame(loop)};
+new ResizeObserver(build).observe(hero);
+new IntersectionObserver(es=>run=es[0].isIntersecting).observe(hero);
+hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;
+  if(!RM){const nx=px/b.width-.5,ny=py/b.height-.5;art.style.transform=`perspective(900px) rotateY(${nx*10}deg) rotateX(${-ny*10}deg)`}});
+hero.addEventListener('pointerleave',()=>{px=py=-1e4;art.style.transform=''});
+// seam stitches along the arc, drawn in after the arc
+if($('#hdia .hseam')){const arc=$('#hdia .hseam'),g=$('#hstitch'),L=arc.getTotalLength(),N=14;let h='';
+ for(let k=1;k<N;k++){const a=arc.getPointAtLength(L*k/N),b=arc.getPointAtLength(Math.min(L,L*k/N+1)),m=Math.hypot(b.x-a.x,b.y-a.y)||1,tx=(b.x-a.x)/m,ty=(b.y-a.y)/m,nx=-ty,ny=tx;
+  h+=`<path pathLength="1" style="animation-delay:${(1.5+k*.06).toFixed(2)}s" d="M${(a.x+nx*10-tx*4).toFixed(1)} ${(a.y+ny*10-ty*4).toFixed(1)}L${(a.x+tx*3).toFixed(1)} ${(a.y+ty*3).toFixed(1)}L${(a.x-nx*10-tx*4).toFixed(1)} ${(a.y-ny*10-ty*4).toFixed(1)}"/>`}
+ g.innerHTML=h;}
+requestAnimationFrame(loop);
+}
+
 /* ---------- ticker ---------- */
 const tk=['Harlequins baseball','French Quarter seats','The Jumbo Laces beignet','Season tickets coming soon','Meet Quin','Laissez les bons temps rouler'];
 $('#tk').innerHTML=[...tk,...tk].map(t=>`<span>${t}</span>`).join('');
 
-/* ---------- hero balcony rail + iron lace (drawn at real width, never stretched) ---------- */
-const balc=$('#balc'),ironSvg=$('#iron');
-const drawBalc=()=>{const W=Math.max(1,Math.round(balc.clientWidth)),H=84,step=36;let g='';
-  for(let x=step/2;x<W;x+=step){g+=`<line x1="${x}" y1="14" x2="${x}" y2="72"/>`;g+=`<path d="M${x} 43c9-13 18-13 18 0c0 9-9 9-9 4M${x+step} 43c-9-13-18-13-18 0c0 9 9 9 9 4"/>`}
-  balc.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  balc.innerHTML=`<rect x="0" y="4" width="${W}" height="10" rx="2" fill="#f5b623"/><rect x="0" y="72" width="${W}" height="12" fill="#f5b623"/><g stroke="#f5b623" stroke-width="3" fill="none" stroke-linecap="round">${g}</g>`};
+/* ---------- iron lace (drawn at real width, never stretched) ---------- */
+const ironSvg=$('#iron');
 const drawIron=()=>{const W=Math.max(1,Math.round(ironSvg.clientWidth)),H=70,step=56;let d=`M0 62H${W}M0 68H${W}`;
   for(let x=0;x<W;x+=step){const m=x+step/2;d+=`M${x} 62C${x} 30 ${m-4} 16 ${m} 34C${m+2} 44 ${m-10} 46 ${m-9} 38M${x+step} 62C${x+step} 30 ${m+4} 16 ${m} 34C${m-2} 44 ${m+10} 46 ${m+9} 38M${m} 34V8`}
   ironSvg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   ironSvg.innerHTML=`<path class="dr2" id="ironPath" pathLength="1" d="${d}" fill="none" stroke="#f5b623" stroke-width="2.5" stroke-linecap="round"/>`};
-const artRO=new ResizeObserver(()=>{drawBalc();drawIron();frame()});artRO.observe(balc);artRO.observe(ironSvg);
+const artRO=new ResizeObserver(()=>{drawIron();frame()});artRO.observe(ironSvg);
 
 /* ---------- story layers ---------- */
 let d='';for(let i=0;i<12;i++){const a=i/12*Math.PI*2,x=250+150*Math.cos(a),y=250+150*Math.sin(a);d+=`<path class="dr" pathLength="1" stroke="${['#5b1f96','#0f7a43','#f5b623'][i%3]}" stroke-width="6" d="M${x} ${y-28}L${x+18} ${y}L${x} ${y+28}L${x-18} ${y}Z"/>`}
