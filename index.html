@@ -7,7 +7,7 @@
 <meta name="description" content="Official site of the New Orleans Harlequins, Major League Baseball on the bayou.">
 <link rel="icon" href="assets/img/logo.webp">
 <link rel="preload" href="assets/fonts/graduate-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=23">
+<link rel="stylesheet" href="css/styles.css?v=26">
 </head>
 <body class="locked">
 
@@ -55,27 +55,20 @@
 <main id="top">
 <!-- HERO -->
 <section class="hero">
-  <div>
-    <div class="lab rv">Major League Baseball · Founded on the bayou</div>
-    <div class="city rv d1">New Orleans</div>
+  <canvas class="hmos" id="hmos" aria-hidden="true"></canvas>
+  <div class="hcopy">
+    <div class="city rv">New Orleans</div>
     <h1 class="rv d1">Harlequins</h1>
-    <p class="lead rv d2">Baseball the way New Orleans does everything: with a brass band, a mask, and something fried on the side. Meet the Quins and their jester, Quin.</p>
+    <p class="hline rv d2">Baseball, the New Orleans way.</p>
     <div class="acts rv d2"><a class="btn solid" href="#ballpark">Season tickets</a><a class="btn" href="#story">Meet the club</a></div>
-    <div class="next rv d3">
-      <div class="d">Apr 2<small>Opening Day</small></div>
-      <div><strong>Harlequins vs. Tampa Bay Rays</strong><span class="note">Home opener · three-game series Apr 2 – 4 · first pitch time TBA</span></div>
-      <a class="btn" href="#schedule">Schedule</a>
-    </div>
   </div>
-  <div class="stagebox">
-    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="#f5b623" stroke-width=".6" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="80" fill="none" stroke="#0f7a43" stroke-width="10" stroke-dasharray="40 12" opacity=".7"/><circle cx="100" cy="100" r="64" fill="#5b1f96" opacity=".35"/></svg>
-    <i class="flt" data-speed="-.25" style="left:6%;top:18%;--s:30px"></i>
-    <i class="flt" data-speed=".2" style="right:8%;top:12%;--c:var(--grn);--s:40px"></i>
-    <i class="flt" data-speed="-.4" style="right:2%;top:52%;--c:var(--pur);--s:26px"></i>
-    <i class="flt" data-speed=".35" style="left:12%;top:60%;--c:var(--cream);--s:16px"></i>
-    <img class="quin" data-speed=".12" src="assets/img/quin.webp" alt="Quin, the Harlequins jester mascot, in a green QUINS jersey and purple pants">
-    <svg class="balc" id="balc" aria-hidden="true"></svg>
+  <div class="next rv d3">
+    <div class="d">Apr 2<small>Opening Day</small></div>
+    <div><strong>Harlequins vs. Tampa Bay Rays</strong><span class="note">Home opener · three-game series Apr 2 – 4 · first pitch time TBA</span></div>
+    <a class="btn" href="#schedule">Schedule</a>
   </div>
+  <!-- open slot over the mosaic for a future graphic: put it inside .hart -->
+  <div class="hart" aria-hidden="true"></div>
 </section>
 
 <div class="tick" aria-hidden="true"><div id="tk"></div></div>
@@ -300,6 +293,6 @@
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/main.js?v=24"></script>
+<script src="js/main.js?v=27"></script>
 </body>
 </html>
