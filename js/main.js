@@ -157,7 +157,7 @@ const S=[
  {n:'Lower Bowl',t:'Average',price:'$85',per:'per game',d:'Foul-line seats down the first and third base lines. Close to the action, great for foul balls.',g:[[lineSeg(-1,.012,.9,50),44],[lineSeg(1,.012,.9,50),44]]},
  {n:'Upper Deck',t:'Budget',price:'$18',per:'per game',d:'Second-level nosebleeds with panoramic views over the whole park and the city skyline.',g:[[lineSeg(-1,.012,.7,112),46],[homeArc(112,1.2),46],[lineSeg(1,.012,.7,112),46]]},
  {n:'The French Quarter',t:'Special',price:'$75',per:'per game',d:'Left field specialty seats: iron-lace balcony tables, a brass band and the beignet stand.',g:[[arcBand(330,-45,-7),42]],label:'French Quarter',id:'fqArc'},
- {n:'Bayou Bleachers',t:'Budget',price:'$30',per:'per game',d:'Regular outfield bench seating in right field for the loudest fans in the park.',g:[[arcBand(330,7,45),42]],label:'Bayou Bleachers',id:'bbArc'},
+ {n:'Standard Outfield',t:'Budget',price:'$30',per:'per game',d:'Regular outfield seating in right field.',g:[[arcBand(330,7,45),42]]},
 ];
 const B=(r)=>pt(r,0);
 let ps=`<path d="M${P(HX,HY)}L${P(...pt(FL,-45))}A${FL} ${FL} 0 0 1 ${P(...pt(FL,45))}Z" fill="#0f6b3a"/>
