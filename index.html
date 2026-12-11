@@ -7,7 +7,7 @@
 <meta name="description" content="Official site of the New Orleans Harlequins, Major League Baseball on the bayou.">
 <link rel="icon" href="assets/img/logo.webp">
 <link rel="preload" href="assets/fonts/graduate-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=31">
+<link rel="stylesheet" href="css/styles.css?v=32">
 </head>
 <body class="locked">
 
@@ -150,18 +150,20 @@
   <div class="wrap">
     <div class="lab rv">Ballpark & tickets</div>
     <h2 class="rv">Pick your seat in the park</h2>
-    <p class="lead rv">Tap a section to see who it's for. Prices land once the General Manager sets the season pricing strategy.</p>
+    <p class="lead rv">Tap a section to see who it's for and what it costs. Every seat but the Home Plate Club is sold by the game.</p>
     <div class="park">
       <div class="pfig rv"><svg id="parkSvg" viewBox="0 36 600 534" role="group" aria-label="Ballpark seating diagram"></svg>
         <div class="legend" id="legend"></div></div>
       <div>
         <div class="pinfo rv d1" id="pinfo" aria-live="polite"></div>
         <div class="tw price rv d2"><table>
-          <thead><tr><th>Tier</th><th>Season</th><th>Single game</th></tr></thead>
+          <thead><tr><th>Section</th><th>Tier</th><th class="num">Price</th></tr></thead>
           <tbody>
-            <tr><td><b>Premium</b><br><span class="note">Home Plate Club</span></td><td class="blank">$ TBA</td><td class="blank">$ TBA</td></tr>
-            <tr><td><b>Average</b><br><span class="note">Lower Bowl, French Quarter</span></td><td class="blank">$ TBA</td><td class="blank">$ TBA</td></tr>
-            <tr><td><b>Budget</b><br><span class="note">Upper Deck, Bleachers</span></td><td class="blank">$ TBA</td><td class="blank">$ TBA</td></tr>
+            <tr><td><b>Home Plate Club</b><br><span class="note">Season tickets only</span></td><td>Premium</td><td class="num"><b>$8,000</b><br><span class="note">per season</span></td></tr>
+            <tr><td><b>Lower Bowl</b><br><span class="note">Foul lines</span></td><td>Average</td><td class="num"><b>$85</b><br><span class="note">per game</span></td></tr>
+            <tr><td><b>The French Quarter</b><br><span class="note">Left field specialty</span></td><td>Specialty</td><td class="num"><b>$75</b><br><span class="note">per game</span></td></tr>
+            <tr><td><b>Bayou Bleachers</b><br><span class="note">Regular outfield</span></td><td>Budget</td><td class="num"><b>$30</b><br><span class="note">per game</span></td></tr>
+            <tr><td><b>Upper Deck</b><br><span class="note">Second-level nosebleeds</span></td><td>Budget</td><td class="num"><b>$18</b><br><span class="note">per game</span></td></tr>
           </tbody></table></div>
         <p class="note" style="margin-top:12px">Pricing strategy and reasoning: placeholder. Full seating diagram upload pending.</p>
       </div>
@@ -307,6 +309,6 @@
 </footer>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="js/main.js?v=28"></script>
+<script src="js/main.js?v=29"></script>
 </body>
 </html>
