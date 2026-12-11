@@ -153,11 +153,11 @@ const homeArc=(d,gap)=>{const a0=135-gap,a1=-135+gap;const A=pt(d,180+45-gap),B=
 const arcBand=(r,a1,a2)=>`M${P(...pt(r,a1))}A${r} ${r} 0 0 1 ${P(...pt(r,a2))}`;
 const tiers={Premium:'#f5b623',Average:'#7a3cc0',Budget:'#2f9a63',Special:'#d0183f'};
 const S=[
- {n:'Home Plate Club',t:'Premium',d:'Padded seats right behind the plate, in-seat service and club lounge access.',g:[[homeArc(50,1.5),44]]},
- {n:'Lower Bowl',t:'Average',d:'Down the lines from first and third. Close to the action, great for foul balls.',g:[[lineSeg(-1,.012,.9,50),44],[lineSeg(1,.012,.9,50),44]]},
- {n:'Upper Deck',t:'Budget',d:'Panoramic views over the whole park and the city skyline.',g:[[lineSeg(-1,.012,.7,112),46],[homeArc(112,1.2),46],[lineSeg(1,.012,.7,112),46]]},
- {n:'The French Quarter',t:'Special',d:'Left field plaza with iron-lace balcony tables, a brass band and the beignet stand. Priced at the Average tier.',g:[[arcBand(330,-45,-7),42]],label:'French Quarter',id:'fqArc'},
- {n:'Bayou Bleachers',t:'Budget',d:'Right field bench seating for the loudest fans in the park.',g:[[arcBand(330,7,45),42]],label:'Bayou Bleachers',id:'bbArc'},
+ {n:'Home Plate Club',t:'Premium',price:'$8,000',per:'per season',only:'Season tickets only',d:'Padded seats right behind the plate, in-seat service and club lounge access.',g:[[homeArc(50,1.5),44]]},
+ {n:'Lower Bowl',t:'Average',price:'$85',per:'per game',d:'Foul-line seats down the first and third base lines. Close to the action, great for foul balls.',g:[[lineSeg(-1,.012,.9,50),44],[lineSeg(1,.012,.9,50),44]]},
+ {n:'Upper Deck',t:'Budget',price:'$18',per:'per game',d:'Second-level nosebleeds with panoramic views over the whole park and the city skyline.',g:[[lineSeg(-1,.012,.7,112),46],[homeArc(112,1.2),46],[lineSeg(1,.012,.7,112),46]]},
+ {n:'The French Quarter',t:'Special',price:'$75',per:'per game',d:'Left field specialty seats: iron-lace balcony tables, a brass band and the beignet stand.',g:[[arcBand(330,-45,-7),42]],label:'French Quarter',id:'fqArc'},
+ {n:'Bayou Bleachers',t:'Budget',price:'$30',per:'per game',d:'Regular outfield bench seating in right field for the loudest fans in the park.',g:[[arcBand(330,7,45),42]],label:'Bayou Bleachers',id:'bbArc'},
 ];
 const B=(r)=>pt(r,0);
 let ps=`<path d="M${P(HX,HY)}L${P(...pt(FL,-45))}A${FL} ${FL} 0 0 1 ${P(...pt(FL,45))}Z" fill="#0f6b3a"/>
@@ -177,7 +177,7 @@ S.filter(s=>s.label).forEach(s=>{ps+=`<text font-size="14" font-weight="700" fil
 $('#parkSvg').innerHTML=ps;
 $('#legend').innerHTML=Object.entries(tiers).map(([k,c])=>`<span><i style="background:${c}"></i>${k==='Special'?'French Quarter':k}</span>`).join('');
 const pick=i=>{const s=S[i];$$('.sec').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
-  $('#pinfo').innerHTML=`<span class="chip">${s.t==='Special'?'Average tier':s.t+' tier'}</span><h3 style="margin:10px 0 8px">${s.n}</h3><p style="margin:0 0 14px">${s.d}</p><div style="display:flex;gap:28px"><div><div class="note">Season</div><b>$ TBA</b></div><div><div class="note">Single game</div><b>$ TBA</b></div></div>`};
+  $('#pinfo').innerHTML=`<span class="chip">${s.t==='Special'?'Specialty section':s.t+' tier'}</span><h3 style="margin:10px 0 8px">${s.n}</h3><p style="margin:0 0 14px">${s.d}</p><div class="pprice"><b>${s.price}</b><span>${s.per}</span></div>${s.only?`<div class="note" style="margin-top:6px;color:var(--gold2);font-weight:700">${s.only}</div>`:''}`};
 $('#parkSvg').addEventListener('click',e=>{const t=e.target.closest('.sec');if(t)pick(+t.dataset.i)});
 $('#parkSvg').addEventListener('keydown',e=>{const t=e.target.closest('.sec');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+t.dataset.i)}});
 pick(3);
@@ -238,7 +238,7 @@ const TOUR=[
  {mode:'park',scene:'gate',img:'render-gate',t:'The Gate',x:'Fans walk in under a gold archway in Harlequins purple, with pennants overhead and the brass band warming up. Will call and the team store sit just inside.',c:['Main entry','Will call','Team store']},
  {mode:'park',scene:'home',img:'render-home-plate',t:'The View from Home',x:'From behind the plate the whole park opens up: the infield, the outfield wall and the New Orleans skyline beyond center field.',c:['Home Plate Club','Lower Bowl','Skyline view']},
  {mode:'park',scene:'food',img:'render-concourse',t:'Concourse Eats',x:'A ring of stands around the main concourse serving New Orleans ballpark food next to the classics. Vendors and full menu to be announced.',c:['Food & drink','Main concourse','Menu TBA']},
- {mode:'fq',scene:'balc',img:'render-fq-balconies',t:'Balcony Seats',x:'Iron-lace balconies hang over the left field wall, with rail-side tables and a view straight down the line. Priced at the Average tier.',c:['Left field','Rail-side tables','Average tier']},
+ {mode:'fq',scene:'balc',img:'render-fq-balconies',t:'Balcony Seats',x:'Iron-lace balconies hang over the left field wall, with rail-side tables and a view straight down the line. $75 a game.',c:['Left field','Rail-side tables','$75 per game']},
  {mode:'fq',scene:'beignet',img:'render-fq-beignets',t:'The Jumbo Laces',x:'Our ballpark signature: a beignet the size of a catcher’s mitt, buried in powdered sugar, with strawberry jam piped across the top like baseball stitches.',c:['The Jumbo Laces','Classic beignets','Bases-loaded bag','Café au lait','Prices TBA']},
  {mode:'fq',scene:'plaza',img:'render-fq-plaza',t:'Second-Line Plaza',x:'Mid-game the brass band leads a second line around the plaza: parasols up, beads flying, and the whole section on its feet.',c:['Brass band','Second-line 7th','Beads']},
 ];
@@ -393,7 +393,7 @@ $('#qr').innerHTML=`<g fill="#22103a">${q}</g>`;
 const hub=[['Step 1',[['Team basics','#story'],['Team website','#top'],['Team logo & marks','#logos'],['Roster with salary','#roster'],['Stadium seating & pricing','#ballpark']]],
  ['Step 2',[['Schedule (30 games)','#schedule'],['Schedule poster','#schedule'],['Uniforms (clothing design)','#uniforms'],['Fan & staff shirts','#shop'],['Business cards or ticket','#gameday'],['VIP or press pass','#gameday'],['Magazine ad or cover','#gameday']]],
  ['Step 3',[['Promotion & sponsorship deck','#gameday'],['Pre-game, music mix or Jumbotron','#gameday'],['Ballpark tour & French Quarter','#tour'],['Front office','#front-office']]]];
-$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}">${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='Ballpark tour & French Quarter'||l[0]==='Schedule (30 games)'||l[0]==='Roster with salary'||l[0]==='Uniforms (clothing design)'||l[0]==='Team logo & marks'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
+$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}">${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='Ballpark tour & French Quarter'||l[0]==='Schedule (30 games)'||l[0]==='Roster with salary'||l[0]==='Uniforms (clothing design)'||l[0]==='Team logo & marks'||l[0]==='Stadium seating & pricing'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
 
 /* ---------- reveals ---------- */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.15});
