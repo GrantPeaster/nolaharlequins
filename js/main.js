@@ -236,7 +236,7 @@ const SC={};
 }
 const TOUR=[
  {mode:'park',scene:'gate',img:'render-gate',t:'The Gate',x:'Fans walk in under a gold archway in Harlequins purple, with pennants overhead and the brass band warming up. Will call and the team store sit just inside.',c:['Main entry','Will call','Team store']},
- {mode:'park',scene:'home',img:'render-home-plate',t:'The View from Home',x:'From behind the plate the whole park opens up: the infield, the outfield wall and the New Orleans skyline beyond center field.',c:['Home Plate Club','Lower Bowl','Skyline view']},
+ {mode:'park',scene:'home',img:'render-home-plate',t:'The View from Home',x:'From behind the plate the whole park opens up: the infield, a dark green batter\u2019s eye in center field, the jumbotron in right, and the New Orleans skyline and riverfront beyond the outfield wall.',c:['Home Plate Club','Batter\u2019s eye','Right field jumbotron','Skyline view']},
  {mode:'park',scene:'food',img:'render-concourse',t:'Concourse Eats',x:'A ring of stands around the main concourse serving New Orleans ballpark food next to the classics. Vendors and full menu to be announced.',c:['Food & drink','Main concourse','Menu TBA']},
  {mode:'fq',scene:'balc',img:'render-fq-balconies',t:'Balcony Seats',x:'Iron-lace balconies hang over the left field wall, with rail-side tables and a view straight down the line. $75 a game.',c:['Left field','Rail-side tables','$75 per game']},
  {mode:'fq',scene:'beignet',img:'render-fq-beignets',t:'The Jumbo Laces',x:'Our ballpark signature: a beignet the size of a catcher’s mitt, buried in powdered sugar, with strawberry jam piped across the top like baseball stitches.',c:['The Jumbo Laces','Classic beignets','Bases-loaded bag','Café au lait','Prices TBA']},
