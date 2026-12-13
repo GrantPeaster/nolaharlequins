@@ -89,30 +89,24 @@ const drawIron=()=>{const W=Math.max(1,Math.round(ironSvg.clientWidth)),H=70,ste
   ironSvg.innerHTML=`<path class="dr2" id="ironPath" pathLength="1" d="${d}" fill="none" stroke="#f5b623" stroke-width="2.5" stroke-linecap="round"/>`};
 const artRO=new ResizeObserver(()=>{drawIron();frame()});artRO.observe(ironSvg);
 
-/* ---------- story layers ---------- */
+/* ---------- market map ---------- */
 // Gulf South map: geography is a static SVG (US Census state outlines, projected so 1 px = 2 miles,
 // New Orleans at 250,290). Rings, routes and markers are drawn here so they can animate.
 const GULF={c:[250,290],
  cities:[['Baton Rouge',217,273,'a'],['Lafayette',192,280,'b'],['Jackson',247,209,'a'],['Mobile',310,264,'a'],['Pensacola',335,273,'b'],['Shreveport',143,199,'a'],['Birmingham',344,165,'a'],['Montgomery',360,204,'a'],['Memphis',251,110,'a'],['Little Rock',187,124,'a']],
- parks:[['Houston',91,293,317,'b'],['Atlanta',411,150,427,'a'],['Arlington',46,187,457,'b'],['Nashville',342,74,469,'a']],
- states:[['LOUISIANA',172,246],['MISSISSIPPI',284,234],['ALABAMA',340,238],['ARKANSAS',212,92],['TEXAS',88,226],['GEORGIA',438,206],['GULF OF MEXICO',372,410]]};
+ parks:[['Houston',91,293,317,'b'],['Atlanta',411,150,427,'a'],['Arlington',46,187,457,'b']],
+ states:[['LOUISIANA',172,246],['MISSISSIPPI',284,234],['ALABAMA',340,238],['ARKANSAS',212,92],['TEXAS',88,226],['GEORGIA',438,206],['GULF OF MEXICO',262,385]]};
 function gulfMap(){const [cx,cy]=GULF.c,T=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
  return `<defs><clipPath id="gclip"><circle cx="250" cy="250" r="230"/></clipPath></defs><g clip-path="url(#gclip)">
  <image href="assets/img/gulf-south-map.svg" x="0" y="0" width="500" height="500"/>
  <g class="gst">${GULF.states.map(s=>T(s[1],s[2],s[0])).join('')}</g>
- ${[50,100,150].map((r,i)=>`<circle class="dr ring" pathLength="1" cx="${cx}" cy="${cy}" r="${r}" style="transition-delay:${i*.15}s"/>`).join('')}
- <g class="grl">${[50,100,150].map(r=>T(cx,cy+r-6,r*2+' mi')).join('')}</g>
  ${GULF.cities.map(c=>`<path class="dr route" pathLength="1" d="M${cx} ${cy}L${c[1]} ${c[2]}"/>`).join('')}
  <g class="gcity">${GULF.cities.map(c=>`<circle cx="${c[1]}" cy="${c[2]}" r="3.5"/>`+T(c[1],c[3]==='a'?c[2]-8:c[2]+15,c[0])).join('')}</g>
  <g class="gpark">${GULF.parks.map(p=>`<circle cx="${p[1]}" cy="${p[2]}" r="7"/><path d="M${p[1]-3.5} ${p[2]}h7M${p[1]} ${p[2]-3.5}v7"/>`+T(p[1],p[4]==='a'?p[2]-20:p[2]+20,p[0])+T(p[1],p[4]==='a'?p[2]-10:p[2]+31,p[3]+' mi','class="d"')).join('')}</g>
- <g class="gnola"><circle class="pulse" cx="${cx}" cy="${cy}" r="12"/><path d="M${cx} ${cy-13}L${cx+10} ${cy}L${cx} ${cy+13}L${cx-10} ${cy}Z"/>${T(cx,cy+30,'NEW ORLEANS')}</g></g>
+ <g class="gnola"><path d="M${cx} ${cy-13}L${cx+10} ${cy}L${cx} ${cy+13}L${cx-10} ${cy}Z"/>${T(cx,cy+30,'NEW ORLEANS')}</g></g>
  <g class="gleg" transform="translate(150 452)"><path d="M0 -6L5 0L0 6L-5 0Z" fill="#f5b623"/>${T(10,4,'Harlequins')}<circle cx="102" cy="0" r="6" fill="none" stroke="#fbf3e4" stroke-width="1.6"/>${T(113,4,'MLB club today')}</g>`}
-$('#L0').innerHTML=gulfMap();
-$('.mmap').innerHTML=`<svg viewBox="0 0 500 500">${gulfMap().replace(/gclip/g,'gclip2')}</svg>`;
+$('.mmap').innerHTML=`<svg viewBox="0 0 500 500"><circle cx="250" cy="250" r="231" fill="none" stroke="rgba(245,182,35,.35)" stroke-width="1.5"/>${gulfMap()}</svg>`;
 {const mm=$('.mmap');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mm.classList.add('on')}),{threshold:.3}).observe(mm)}
-// Chapter 2: three harlequin diamonds carrying the city's numbers
-$('#L1').innerHTML=[[250,150,'#5b1f96','19.5M','visitors'],[150,310,'#0f7a43','11','Super Bowls'],[350,310,'#b8860b','2','big-league teams']].map((d,i)=>{const [x,y,c,n,l]=d;
- return `<path class="dr" pathLength="1" stroke="#f5b623" stroke-width="3" d="M${x} ${y-110}L${x+90} ${y}L${x} ${y+110}L${x-90} ${y}Z" style="transition-delay:${i*.18}s"/><path d="M${x} ${y-96}L${x+78} ${y}L${x} ${y+96}L${x-78} ${y}Z" fill="${c}" fill-opacity=".55"/><text x="${x}" y="${y+8}" text-anchor="middle" fill="#fbf3e4" font-family="Big Shoulders Display" font-weight="900" font-size="${n.length>3?40:52}">${n}</text><text x="${x}" y="${y+32}" text-anchor="middle" fill="#ffd76a" font-family="Public Sans" font-weight="700" font-size="13">${l}</text>`}).join('');
 
 /* ---------- roster ---------- */
 // g = filter group (P pitchers, C catchers, IF infield, OF outfield & DH, ST staff); b = bench player
@@ -419,15 +413,11 @@ const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.ta
 $$('.rv').forEach(e=>{if(!e.closest('.hero')||seen||RM)rvIO.observe(e)});
 
 /* ---------- scroll engine ---------- */
-const par=$$('[data-speed]'),chaps=$$('.chap'),bars=$$('#prog b'),lays=[0,1,2].map(i=>$('#L'+i));
-const story=$('#story'),park=$('#parkSvg'),iron=$('#iron');
+const par=$$('[data-speed]'),park=$('#parkSvg'),iron=$('#iron');
 const prog=el=>{const r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight*.55+r.height*.5))};
 let cur=-1,tick=false;
 function frame(){tick=false;const y=scrollY;
   if(!RM)par.forEach(e=>e.style.transform=`translateY(${y*+e.dataset.speed}px)${e.classList.contains('flt')?' rotate(45deg)':''}`);
-  if(innerWidth>820){const r=story.getBoundingClientRect(),tot=story.offsetHeight-innerHeight,p=clamp(-r.top/tot),N=chaps.length,i=Math.min(N-1,Math.floor(p*N));
-    bars.forEach((b,k)=>b.style.setProperty('--p',clamp(p*N-k)));
-    if(i!==cur){cur=i;chaps.forEach((c,k)=>c.classList.toggle('on',k===i));lays.forEach((l,k)=>{l.classList.toggle('on',k===i);l.setAttribute('opacity',k===i?1:0)})}}
   const pp=RM?1:prog(park);$$('#parkSvg .dr2').forEach(s=>s.style.strokeDashoffset=1-clamp(pp*1.3));
   const ipath=$('#ironPath');if(ipath)ipath.style.strokeDashoffset=RM?0:1-clamp(prog(iron)*1.4);
   if(!hs.classList.contains('native')){const r=hs.getBoundingClientRect(),tot=hs.offsetHeight-innerHeight,p=clamp(-r.top/tot);track.style.transform=`translateX(${-p*(track.scrollWidth-innerWidth)}px)`;$('#sbar').style.width=p*100+'%'}
