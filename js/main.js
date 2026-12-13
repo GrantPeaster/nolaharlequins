@@ -226,7 +226,7 @@ const SC={};
    <ellipse class="bplate" cx="200" cy="270" rx="190" ry="40"/><ellipse cx="200" cy="270" rx="150" ry="28" fill="#e7dccb"/>
    <path fill="url(#dough)" d="M78 92Q66 46 130 50Q200 30 276 50Q340 44 336 100Q356 160 334 214Q340 262 272 256Q200 274 128 258Q62 264 68 208Q46 150 78 92Z"/>
    <g id="sugar" fill="#fff"></g><g id="laces" fill="none" stroke="#d0183f" stroke-linecap="round"></g></svg>`;
- // French Quarter: second-line plaza
+ // French Quarter: indoor lounge (abstract fallback)
  const para=(x,y,r,c,rot)=>{let sc='';for(let i=0;i<6;i++){const a0=Math.PI+i*Math.PI/6,a1=a0+Math.PI/6;sc+=`<path d="M${x} ${y}L${f(x+r*Math.cos(a0))} ${f(y+r*Math.sin(a0))}A${r} ${r} 0 0 1 ${f(x+r*Math.cos(a1))} ${f(y+r*Math.sin(a1))}Z" fill="${c[i%2]}"/>`}
    return`<g transform="rotate(${rot} ${x} ${y})">${sc}<path d="M${x} ${y}V${y+r*1.3}" stroke="#1b1b1b" stroke-width="4"/><path d="M${x} ${y+r*1.3}q0 12 -10 12" fill="none" stroke="#1b1b1b" stroke-width="4"/></g>`};
  let conf='';seed=21;for(let i=0;i<60;i++){const x=rnd()*800,y=rnd()*600,s=4+rnd()*8;conf+=`<rect x="${f(x)}" y="${f(y)}" width="${f(s)}" height="${f(s)}" fill="${['#5b1f96','#f5b623','#fbf3e4','#d0183f'][i%4]}" transform="rotate(45 ${f(x)} ${f(y)})"/>`}
@@ -240,7 +240,7 @@ const TOUR=[
  {mode:'park',scene:'food',img:'render-concourse',t:'The Concourse Market',x:'Under brick arches and Mardi Gras pennants, the main concourse is lined with stands: beignets and café au lait at Café du Quin, gumbo and jambalaya at the Cajun Kitchen, hot dogs and pretzels at Ballpark Classics, and jerseys and caps at Harlequins Gear.',c:['Café du Quin','Cajun Kitchen','Ballpark Classics','Harlequins Gear']},
  {mode:'fq',scene:'balc',img:'render-fq-balconies',t:'Balcony Seats',x:'Three levels of iron-lace balconies rise over the left field wall, with rail-side tables, gas lanterns and hanging ferns, and French Quarter seats in purple and green right below. $75 a game.',c:['Left field','Three balcony levels','Rail-side tables','$75 per game']},
  {mode:'fq',scene:'beignet',img:'render-fq-beignets',t:'The Jumbo Laces',x:'Our ballpark signature: a beignet the size of a catcher’s mitt, buried in powdered sugar, with strawberry jam piped across the top like baseball stitches.',c:['The Jumbo Laces','Classic beignets','Bases-loaded bag','Café au lait','Prices TBA']},
- {mode:'fq',scene:'plaza',img:'render-fq-plaza',t:'Second-Line Plaza',x:'Mid-game the brass band leads a second line around the plaza: parasols up, beads flying, and the whole section on its feet.',c:['Brass band','Second-line 7th','Beads']},
+ {mode:'fq',scene:'plaza',img:'render-fq-lounge',t:'The French Quarter Lounge',x:'Step inside the French Quarter and it turns high end: crystal chandeliers, a long mahogany bar, velvet sofas and exposed brick, with French doors that open straight onto the iron-lace balconies and the field.',c:['Indoor lounge','Full bar','Velvet seating','Opens to the balconies']},
 ];
 $('#tslides').innerHTML=TOUR.map((s,i)=>`<div class="ts${i?'':' on'}" data-i="${i}" aria-hidden="${i?'true':'false'}"><svg class="scene" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" ${s.scene==='beignet'?'':'aria-hidden="true"'}>${SC[s.scene]}</svg></div>`).join('');
 
