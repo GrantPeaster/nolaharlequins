@@ -391,9 +391,9 @@ $('#qr').innerHTML=`<g fill="#22103a">${q}</g>`;
 
 /* ---------- project hub ---------- */
 const hub=[['Step 1',[['Team basics','#story'],['Team website','#top'],['Team logo & marks','#logos'],['Roster with salary','#roster'],['Stadium seating & pricing','#ballpark']]],
- ['Step 2',[['Schedule (30 games)','#schedule'],['Schedule poster','assets/img/schedule-poster.webp'],['Uniforms (clothing design)','#uniforms'],['Fan & staff shirts','#shop'],['Business cards or ticket','#gameday'],['VIP or press pass','#gameday'],['Magazine ad or cover','#gameday']]],
+ ['Step 2',[['Schedule (30 games)','#schedule'],['Schedule poster','assets/img/schedule-poster.webp'],['Uniforms (clothing design)','#uniforms'],['Fan & staff shirts','#shop'],['Business cards or ticket','#gameday'],['VIP pass','assets/img/vip-pass.webp'],['Magazine ad or cover','#gameday']]],
  ['Step 3',[['Promotion & sponsorship deck','#gameday'],['Pre-game, music mix or Jumbotron','#gameday'],['Ballpark tour & French Quarter','#tour'],['Front office','#front-office']]]];
-$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}"${l[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='Ballpark tour & French Quarter'||l[0]==='Schedule (30 games)'||l[0]==='Schedule poster'||l[0]==='Roster with salary'||l[0]==='Uniforms (clothing design)'||l[0]==='Team logo & marks'||l[0]==='Stadium seating & pricing'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
+$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}"${l[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='Ballpark tour & French Quarter'||l[0]==='Schedule (30 games)'||l[0]==='Schedule poster'||l[0]==='VIP pass'||l[0]==='Roster with salary'||l[0]==='Uniforms (clothing design)'||l[0]==='Team logo & marks'||l[0]==='Stadium seating & pricing'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
 
 /* ---------- reveals ---------- */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.15});
