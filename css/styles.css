@@ -286,6 +286,7 @@ tfoot td{font-weight:700;color:var(--gold);background:rgba(0,0,0,.2)}
 .hs .pin{position:sticky;top:68px;height:calc(100vh - 68px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:28px}
 .hs .head{padding:0 max(5vw,16px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .track{display:flex;gap:18px;padding:0 max(5vw,16px);will-change:transform}
+.track::after{content:"";flex:0 0 1px;margin-left:calc(max(5vw,16px) - 19px)}
 /* schedule cards: one shared template, themed per opponent via --c1 / --c2 / --hi */
 .gm{flex:0 0 clamp(270px,25vw,310px);min-height:min(470px,70vh);border-radius:22px;padding:20px 22px 0;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;isolation:isolate;
   background:var(--harl),var(--c1,var(--bg2));color:#fff;box-shadow:0 24px 50px -28px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.1)}
@@ -316,7 +317,12 @@ tfoot td{font-weight:700;color:var(--gold);background:rgba(0,0,0,.2)}
 .gbrand img{width:20px;height:auto}
 .gm.op{box-shadow:0 24px 50px -28px rgba(0,0,0,.8),inset 0 0 0 3px var(--gold)}
 .gm.op .ha{background:var(--gold);color:#22103a}
-.gm.poster{background:none}
+.gm.poster{background:#2a0f3d;padding:0;border:1px solid rgba(245,182,35,.45);flex-basis:auto;width:auto;aspect-ratio:2/3;min-height:0;height:min(470px,70vh)}
+.gm.poster a{display:block;width:100%;height:100%;position:relative;color:#fff;text-decoration:none}
+.gm.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gm.poster:hover img{transform:scale(1.03)}
+.gm.poster .pcap{position:absolute;left:8px;right:8px;bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 10px;border-radius:10px;font-size:12px!important;background:rgba(20,9,31,.82);backdrop-filter:blur(6px);font-weight:700;font-size:13px}
+.gm.poster .pcap em{font-style:normal;color:var(--gold)}
 .sstats{display:flex;gap:10px;flex-wrap:wrap}
 .sstats span{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px;color:var(--mute)}
 .sstats b{display:block;font:900 24px/1 "Big Shoulders Display";color:var(--gold)}
