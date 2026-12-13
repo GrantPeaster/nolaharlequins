@@ -326,7 +326,7 @@ $('#track').innerHTML=SCHED.map((g,i)=>{const no=String(i+1).padStart(2,'0');ret
   <h3>${g.home?'vs.':'at'} ${g.t}</h3>
   <p class="gl">${g.home?'Home · New Orleans':'Away · '+g.loc}</p>
   <p class="gn">${g.n}</p>
-  <div class="gbrand"><img src="assets/img/logo.webp" alt=""><span>Harlequins</span></div></article>`}).join('')+`<article class="gm poster"><div class="ph" style="height:100%"><div><b>Full schedule poster</b>Upload pending<br><br><a class="btn" href="#" data-pending>View poster</a></div></div></article>`;
+  <div class="gbrand"><img src="assets/img/logo.webp" alt=""><span>Harlequins</span></div></article>`}).join('')+`<article class="gm poster"><a href="assets/img/schedule-poster.webp" target="_blank" rel="noopener" aria-label="Open the full schedule poster"><img src="assets/img/schedule-poster.webp" alt="Harlequins schedule poster: ten series from April 2 to May 9, with Quin swinging a bat beside the ballpark at sunset"><span class="pcap">Schedule poster <em>View full size &#8599;</em></span></a></article>`;
 // full address, because a relative url inside a CSS variable resolves from the css/ folder
 $$('#track .galt').forEach(el=>{const u=new URL(el.dataset.src,location.href).href,t=new Image();t.onload=()=>{el.style.setProperty('--alt',`url("${u}")`);el.classList.add('on')};t.src=u});
 $$('#track .plate img').forEach(im=>{const ok=()=>{const pl=im.closest('.plate');pl.classList.add('has');if(im.naturalWidth>im.naturalHeight*1.6)pl.classList.add('wide');else if(im.naturalHeight>im.naturalWidth*1.2)pl.classList.add('tall')};if(im.complete&&im.naturalWidth)ok();else{im.addEventListener('load',ok);im.addEventListener('error',()=>im.remove())}});
@@ -391,9 +391,9 @@ $('#qr').innerHTML=`<g fill="#22103a">${q}</g>`;
 
 /* ---------- project hub ---------- */
 const hub=[['Step 1',[['Team basics','#story'],['Team website','#top'],['Team logo & marks','#logos'],['Roster with salary','#roster'],['Stadium seating & pricing','#ballpark']]],
- ['Step 2',[['Schedule (30 games)','#schedule'],['Schedule poster','#schedule'],['Uniforms (clothing design)','#uniforms'],['Fan & staff shirts','#shop'],['Business cards or ticket','#gameday'],['VIP or press pass','#gameday'],['Magazine ad or cover','#gameday']]],
+ ['Step 2',[['Schedule (30 games)','#schedule'],['Schedule poster','assets/img/schedule-poster.webp'],['Uniforms (clothing design)','#uniforms'],['Fan & staff shirts','#shop'],['Business cards or ticket','#gameday'],['VIP or press pass','#gameday'],['Magazine ad or cover','#gameday']]],
  ['Step 3',[['Promotion & sponsorship deck','#gameday'],['Pre-game, music mix or Jumbotron','#gameday'],['Ballpark tour & French Quarter','#tour'],['Front office','#front-office']]]];
-$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}">${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='Ballpark tour & French Quarter'||l[0]==='Schedule (30 games)'||l[0]==='Roster with salary'||l[0]==='Uniforms (clothing design)'||l[0]==='Team logo & marks'||l[0]==='Stadium seating & pricing'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
+$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}"${l[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='Ballpark tour & French Quarter'||l[0]==='Schedule (30 games)'||l[0]==='Schedule poster'||l[0]==='Roster with salary'||l[0]==='Uniforms (clothing design)'||l[0]==='Team logo & marks'||l[0]==='Stadium seating & pricing'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
 
 /* ---------- reveals ---------- */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.15});
