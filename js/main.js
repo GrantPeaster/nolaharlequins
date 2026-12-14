@@ -425,6 +425,17 @@ $('#bcards').innerHTML=team.map(t=>`<div class="bc" style="--c:${t[3]}"><img src
 let q='';seed=3;for(let y=0;y<10;y++)for(let x=0;x<10;x++)if(rnd()>.5||(x<3&&y<3)||(x>6&&y<3)||(x<3&&y>6))q+=`<rect x="${x*8}" y="${y*8}" width="8" height="8"/>`;
 $('#qr').innerHTML=`<g fill="#22103a">${q}</g>`;
 
+/* ---------- sponsors: rotating logo strip ----------
+   Logos load from assets/img/sponsor-<slug>.webp; until a file exists the tile shows the name. */
+const SPONS=[['Lockheed Martin','lockheed-martin','Military & First Responder Nights'],['Boeing','boeing','Radio Broadcast Partner'],['Raising Cane’s','raising-canes','Official Restaurant'],['Walmart','walmart','Official Retail Partner'],['Tyson Foods','tyson-foods','Community Partner'],['Chevron','chevron','Jumbotron Partner']];
+{const item=(sp,dup)=>`<span class="spi"${dup?' aria-hidden="true"':' role="listitem"'} title="${sp[0]} · ${sp[2]}"><img src="assets/img/sponsor-${sp[1]}.webp" alt="${sp[0]}"><b>${sp[0]}</b></span>`;
+ $('#stk').innerHTML=`<div>${SPONS.map(x=>item(x)).join('')}${SPONS.map(x=>item(x,1)).join('')}</div>`;
+ // uploaded logos are shown as one flat gold silhouette, sized from their own shape
+ $$('#stk img').forEach(im=>{const go=()=>{if(!im.naturalWidth)return;const w=Math.min(230,Math.round(58*im.naturalWidth/im.naturalHeight)),m=document.createElement('i');
+   m.className='slogo';m.style.width=w+'px';m.style.setProperty('--m',`url("${new URL(im.getAttribute('src'),location.href).href}")`);m.setAttribute('role','img');m.setAttribute('aria-label',im.alt);
+   im.parentNode.classList.add('has');im.replaceWith(m)};
+   im.addEventListener('error',()=>im.remove());if(im.complete)go();else im.addEventListener('load',go)})}
+
 /* ---------- reveals ---------- */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(e=>{if(!e.closest('.hero')||seen||RM)rvIO.observe(e)});
