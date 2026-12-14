@@ -463,6 +463,8 @@ tfoot td{font-weight:700;color:var(--gold);background:rgba(0,0,0,.2)}
 .passimg img{display:block;width:100%;height:auto;transition:transform .5s}.passimg:hover img{transform:scale(1.03)}
 .passimg .pcap{position:absolute;right:10px;bottom:10px;padding:4px 10px;border-radius:10px;background:rgba(20,9,31,.82);color:var(--gold);font-weight:700;font-size:12px}
 .magimg{max-width:340px}
+.deckimg{max-width:none;margin:0}
+.fbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .pass img{width:60%}.pass b{font:900 34px/1 "Big Shoulders Display"}
 .mag{aspect-ratio:8.5/11;max-height:340px;margin:0 auto}
 .media-row{display:flex;gap:10px;flex-wrap:wrap}
