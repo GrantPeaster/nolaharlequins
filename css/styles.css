@@ -445,9 +445,19 @@ tfoot td{font-weight:700;color:var(--gold);background:rgba(0,0,0,.2)}
 .ticket .r{border-left:3px dashed #b9a8cf;padding:12px;display:grid;place-items:center;font-size:12px;text-align:center}
 .seat{display:flex;gap:16px;margin-top:auto}.seat span{font-size:12px;color:var(--mute)}.seat strong{display:block;font-size:20px;color:var(--ink)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.bc{aspect-ratio:3.5/2;border-radius:10px;background:var(--cream);color:#22103a;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;font-size:12px;position:relative;overflow:hidden}
-.bc::after{content:"";position:absolute;right:-18px;top:-18px;width:56px;height:56px;transform:rotate(45deg);background:var(--c)}
-.bc b{font-size:15px}
+.bc{aspect-ratio:3.5/2;border-radius:10px;background:var(--harl),linear-gradient(135deg,#2a0f47,#14091f);border:1px solid rgba(245,182,35,.35);color:var(--ink);padding:0 14px 0 12px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.bc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.bc>img{width:30%;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.bct{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.bct b{font:900 clamp(17px,1.7vw,22px)/1 "Big Shoulders Display";letter-spacing:.02em}
+.bct .r{font-size:10.5px;font-weight:700;color:var(--gold2);margin-top:3px}
+.bct i{display:block;width:28px;height:2px;background:var(--gold);margin:7px 0}
+.bct .o{font:400 10px/1.2 Graduate;color:var(--cream)}
+.bct .a{font-size:9.5px;color:var(--mute);margin-top:3px}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:-4px 0 0;font-weight:600;color:var(--ink)}
+.addr svg{width:18px;height:18px;fill:var(--gold);flex:none}
+.addr a{color:var(--gold);font-weight:700;font-size:14px}
+.faddr{margin:10px 0 0;color:var(--mute);font-size:14px}.faddr a{color:var(--gold2)}
 .pass{aspect-ratio:2.75/4.75;max-height:300px;margin:0 auto;border-radius:16px;padding:16px;background:var(--harl),var(--gold);color:#22103a;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .passimg{display:block;position:relative;max-width:300px;width:100%;margin:0 auto;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .passimg img{display:block;width:100%;height:auto;transition:transform .5s}.passimg:hover img{transform:scale(1.03)}
