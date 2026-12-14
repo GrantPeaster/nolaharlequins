@@ -17,7 +17,7 @@ else{
   try{history.scrollRestoration='manual'}catch(e){}
   if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0),{once:true});
-  // Timeline: outline draws over 2s while the counter climbs -> full outline holds -> colour logo fades in -> curtains open
+  // Timeline: outline draws over 2s while the counter climbs -> full outline holds -> color logo fades in -> curtains open
   const ct=$('#ct');const imgs=[...document.images].slice(0,3);let loaded=0;
   imgs.forEach(i=>{if(i.complete)loaded++;else i.addEventListener('load',()=>loaded++,{once:true}),i.addEventListener('error',()=>loaded++,{once:true})});
   // Each outline piece is drawn by script in real pixel lengths, on the same clock as the counter,
@@ -95,7 +95,7 @@ const artRO=new ResizeObserver(()=>{drawIron();frame()});artRO.observe(ironSvg);
 const GULF={c:[250,290],
  cities:[['Baton Rouge',217,273,'a'],['Lafayette',192,280,'b'],['Jackson',247,209,'a'],['Mobile',310,264,'a'],['Pensacola',335,273,'b'],['Shreveport',143,199,'a'],['Birmingham',344,165,'a'],['Montgomery',360,204,'a'],['Memphis',251,110,'a'],['Little Rock',187,124,'a']],
  parks:[['Houston',91,293,317,'b'],['Atlanta',411,150,427,'a'],['Arlington',46,187,457,'b']],
- states:[['LOUISIANA',172,246],['MISSISSIPPI',284,234],['ALABAMA',340,238],['ARKANSAS',212,92],['TEXAS',88,226],['GEORGIA',438,206],['GULF OF MEXICO',262,385]]};
+ states:[['LOUISIANA',172,246],['MISSISSIPPI',284,234],['ALABAMA',340,238],['ARKANSAS',212,92],['TEXAS',88,226],['GEORGIA',438,206]]};
 function gulfMap(){const [cx,cy]=GULF.c,T=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
  return `<defs><clipPath id="gclip"><circle cx="250" cy="250" r="230"/></clipPath></defs><g clip-path="url(#gclip)">
  <image href="assets/img/gulf-south-map.svg" x="0" y="0" width="500" height="500"/>
@@ -139,7 +139,7 @@ const CAP=223e6,money=v=>'$'+v.toLocaleString('en-US');
 const POS={SP:'Starting pitcher',RP:'Relief pitcher',C:'Catcher','1B':'First base','2B':'Second base',SS:'Shortstop','3B':'Third base',OF:'Outfield',DH:'Designated hitter',HC:'Head coach'};
 const slug=r=>r.l.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
 // bench players stay in their position group (starters first), marked with their Bench tag
-const GROUPS=[['Starting rotation',r=>r.p==='SP'],['Bullpen',r=>r.p==='RP'],['Catchers',r=>r.g==='C'],['Infield',r=>r.g==='IF'],['Outfield & DH',r=>r.g==='OF'],['Manager',r=>r.g==='ST']];
+const GROUPS=[['Starting Rotation',r=>r.p==='SP'],['Bullpen',r=>r.p==='RP'],['Catchers',r=>r.g==='C'],['Infield',r=>r.g==='IF'],['Outfield & DH',r=>r.g==='OF'],['Manager',r=>r.g==='ST']];
 const SIL='<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M14 220c4-52 38-76 86-76s82 24 86 76z" fill="#5a2a8c"/><rect x="88" y="122" width="24" height="26" fill="#4d2479"/><circle cx="100" cy="100" r="31" fill="#5a2a8c"/><path d="M68 94c0-26 14-42 32-42s32 16 32 42z" fill="#6c34a6"/><path d="M64 92h78l16 7H62z" fill="#6c34a6"/><path d="M86 146h28l-14 20z" fill="#3a1569"/></svg>';
 const card=r=>`<article class="pc${r.b?' bench':''}"><div class="pcimg"><img src="assets/img/player-${slug(r)}.webp" alt="${r.f} ${r.l}">${SIL}<span class="ini" aria-hidden="true">${r.f[0]}${r.l[0]}</span></div>
   <span class="pos" title="${POS[r.p]}">${r.p}</span>${r.b?'<span class="bn">Bench</span>':''}
@@ -157,7 +157,7 @@ $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.set
 /* ---------- ballpark ---------- */
 const HX=300,HY=420,FL=300;                      // home plate, foul-line length
 const f=(v)=>v.toFixed(1);
-const pt=(r,a)=>[HX+r*Math.sin(a*Math.PI/180),HY-r*Math.cos(a*Math.PI/180)];  // a: 0 = centre field, + = first-base side
+const pt=(r,a)=>[HX+r*Math.sin(a*Math.PI/180),HY-r*Math.cos(a*Math.PI/180)];  // a: 0 = center field, + = first-base side
 const P=(x,y)=>`${f(x)} ${f(y)}`;
 const nL=[-Math.SQRT1_2,Math.SQRT1_2],nR=[Math.SQRT1_2,Math.SQRT1_2];          // outward normals of the foul lines
 const onLine=(side,t,d)=>{const s=side<0?-1:1;return[HX+s*t*FL*Math.SQRT1_2+(side<0?nL:nR)[0]*d,HY-t*FL*Math.SQRT1_2+(side<0?nL:nR)[1]*d]};
@@ -308,12 +308,12 @@ render();requestAnimationFrame(tick);
 }
 
 /* ---------- schedule ---------- */
-// Opening 30-game stretch (10 three-game series). Each card is themed in the opponent's colours:
+// Opening 30-game stretch (10 three-game series). Each card is themed in the opponent's colors:
 //   c1 = card ground, c2 = big diamond + logo ring, hi = dates and accents (chosen to read on c1).
 // Opponent logos: put a webp named after the team's slug in assets/img/ (e.g. braves.webp).
-// Secondary logos: same folder, slug + -alt (e.g. braves-alt.webp). They show as a one-colour cut-out
-// in the team's main colour inside the corner diamond, so every card stays consistent.
-// tone:1 = the alt file is already two-tone (team colour + white) and is shown as-is.
+// Secondary logos: same folder, slug + -alt (e.g. braves-alt.webp). They show as a one-color cut-out
+// in the team's main color inside the corner diamond, so every card stays consistent.
+// tone:1 = the alt file is already two-tone (team color + white) and is shown as-is.
 // Until a file exists, the card shows the team's initials on the logo plate.
 const SCHED=[
  {d:'Apr 2 – Apr 4',  t:'Tampa Bay Rays',    ab:'TB', slug:'rays',     c1:'#092c5c',c2:'#8fbce6',hi:'#f5d130',home:1,loc:'New Orleans',n:'Opening Homestand; off-day Apr 5',op:1},
@@ -392,7 +392,7 @@ show('city');
 
 /* ---------- shop ---------- */
 const shirt=(body,trim,txt,txtc,sleeve)=>`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M70 22L40 30L10 62L30 92L50 80V184H150V80L170 92L190 62L160 30L130 22Q100 44 70 22Z" fill="${body}" stroke="${trim}" stroke-width="4"/>${sleeve?`<path d="M14 66L32 88M186 66L168 88" stroke="${trim}" stroke-width="8"/>`:''}<path d="M70 22Q100 44 130 22" fill="none" stroke="${trim}" stroke-width="6"/><text x="100" y="${sleeve?112:118}" text-anchor="middle" font-family="Graduate" font-size="${txt.length>5?20:30}" fill="${txtc}" stroke="${trim}" stroke-width="1.2">${txt}</text>${sleeve?'<path d="M100 40V184" stroke="'+trim+'" stroke-width="2" stroke-dasharray="1 9"/><circle cx="100" cy="140" r="3" fill="'+trim+'"/>':''}</svg>`;
-const shop=[['Authentic jersey','The white home jersey as worn on the field, with harlequin sleeves and a sewn-on name and number. Shown: Ohtani 17.','<img src="assets/img/jersey-authentic.webp" alt="Back of a white Harlequins home jersey with purple and gold harlequin sleeves, OHTANI 17 in purple with gold trim">',1],['Fan T-shirt','Purple cotton tee with the round Harlequins Baseball Club badge across the chest.','<img src="assets/img/shirt-fan.webp" alt="Purple Harlequins fan T-shirt with a gold Harlequins Baseball Club badge around the jester crest">',1],['Staff polo','Black performance polo with harlequin-diamond shoulders, purple side panels, gold-tipped sleeves and the jester crest over "Harlequins Staff" on the chest.','<img src="assets/img/shirt-staff.webp" alt="Black Harlequins staff polo with harlequin-diamond shoulders, purple side panels and the jester crest above the words Harlequins Staff">',1]];
+const shop=[['Authentic Jersey','The white home jersey as worn on the field, with harlequin sleeves and a sewn-on name and number. Shown: Ohtani 17.','<img src="assets/img/jersey-authentic.webp" alt="Back of a white Harlequins home jersey with purple and gold harlequin sleeves, OHTANI 17 in purple with gold trim">',1],['Fan T-Shirt','Purple cotton tee with the round Harlequins Baseball Club badge across the chest.','<img src="assets/img/shirt-fan.webp" alt="Purple Harlequins fan T-shirt with a gold Harlequins Baseball Club badge around the jester crest">',1],['Staff Polo','Black performance polo with harlequin-diamond shoulders, purple side panels, gold-tipped sleeves and the jester crest over "Harlequins Staff" on the chest.','<img src="assets/img/shirt-staff.webp" alt="Black Harlequins staff polo with harlequin-diamond shoulders, purple side panels and the jester crest above the words Harlequins Staff">',1]];
 $('#sgrid').innerHTML=shop.map((s,i)=>`<article class="sc rv d${i}"><div class="art">${s[2]}</div><div class="bd"><span class="chip">${s[3]?'Final design':'Concept · final design pending'}</span><h3 style="margin:10px 0 6px">${s[0]}</h3><p class="note" style="margin:0">${s[1]}</p></div></article>`).join('');
 
 /* ---------- people ---------- */
@@ -403,10 +403,10 @@ let q='';seed=3;for(let y=0;y<10;y++)for(let x=0;x<10;x++)if(rnd()>.5||(x<3&&y<3
 $('#qr').innerHTML=`<g fill="#22103a">${q}</g>`;
 
 /* ---------- project hub ---------- */
-const hub=[['Step 1',[['Team basics','#story'],['Team website','#top'],['Team logo & marks','#logos'],['Roster with salary','#roster'],['Stadium seating & pricing','#ballpark']]],
- ['Step 2',[['Schedule (30 games)','#schedule'],['Schedule poster','assets/img/schedule-poster.webp'],['Uniforms (clothing design)','#uniforms'],['Fan T-shirt','#shop'],['Staff polo','#shop'],['Business cards or ticket','#gameday'],['VIP pass','assets/img/vip-pass.webp'],['Magazine ad or cover','assets/img/magazine-cover.webp']]],
- ['Step 3',[['Promotion & sponsorship deck','#gameday'],['Pre-game, music mix or Jumbotron','#gameday'],['Ballpark tour & French Quarter','#tour'],['Front office','#front-office']]]];
-$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}"${l[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${l[0]}</a><span class="chip">${l[0]==='Team basics'||l[0]==='Team website'||l[0]==='Front office'||l[0]==='Ballpark tour & French Quarter'||l[0]==='Schedule (30 games)'||l[0]==='Schedule poster'||l[0]==='VIP pass'||l[0]==='Fan T-shirt'||l[0]==='Staff polo'||l[0]==='Magazine ad or cover'||l[0]==='Roster with salary'||l[0]==='Uniforms (clothing design)'||l[0]==='Team logo & marks'||l[0]==='Stadium seating & pricing'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
+const hub=[['Step 1',[['Team Basics','#story'],['Team Website','#top'],['Team Logo & Marks','#logos'],['Roster with Salary','#roster'],['Stadium Seating & Pricing','#ballpark']]],
+ ['Step 2',[['Schedule (30 Games)','#schedule'],['Schedule Poster','assets/img/schedule-poster.webp'],['Uniforms (Clothing Design)','#uniforms'],['Fan T-Shirt','#shop'],['Staff Polo','#shop'],['Business Cards or Ticket','#gameday'],['VIP Pass','assets/img/vip-pass.webp'],['Magazine Ad or Cover','assets/img/magazine-cover.webp']]],
+ ['Step 3',[['Promotion & Sponsorship Deck','#gameday'],['Pre-Game, Music Mix or Jumbotron','#gameday'],['Ballpark Tour & French Quarter','#tour'],['Front Office','#front-office']]]];
+$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}"${l[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${l[0]}</a><span class="chip">${l[0]==='Team Basics'||l[0]==='Team Website'||l[0]==='Front Office'||l[0]==='Ballpark Tour & French Quarter'||l[0]==='Schedule (30 Games)'||l[0]==='Schedule Poster'||l[0]==='VIP Pass'||l[0]==='Fan T-Shirt'||l[0]==='Staff Polo'||l[0]==='Magazine Ad or Cover'||l[0]==='Roster with Salary'||l[0]==='Uniforms (Clothing Design)'||l[0]==='Team Logo & Marks'||l[0]==='Stadium Seating & Pricing'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
 
 /* ---------- reveals ---------- */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.15});
