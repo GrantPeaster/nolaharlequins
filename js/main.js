@@ -155,36 +155,59 @@ drawRoster('all');
 $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRoster(b.dataset.f)});
 
 /* ---------- ballpark ---------- */
-const HX=300,HY=420,FL=300;                      // home plate, foul-line length
+const HX=300,HY=440,PXFT=.8;                        // home plate (px), scale: px per foot
+const FL=330*PXFT;                                  // foul-line length to the wall
 const f=(v)=>v.toFixed(1);
 const pt=(r,a)=>[HX+r*Math.sin(a*Math.PI/180),HY-r*Math.cos(a*Math.PI/180)];  // a: 0 = center field, + = first-base side
 const P=(x,y)=>`${f(x)} ${f(y)}`;
 const nL=[-Math.SQRT1_2,Math.SQRT1_2],nR=[Math.SQRT1_2,Math.SQRT1_2];          // outward normals of the foul lines
 const onLine=(side,t,d)=>{const s=side<0?-1:1;return[HX+s*t*FL*Math.SQRT1_2+(side<0?nL:nR)[0]*d,HY-t*FL*Math.SQRT1_2+(side<0?nL:nR)[1]*d]};
 const lineSeg=(side,t0,t1,d)=>`M${P(...onLine(side,t0,d))}L${P(...onLine(side,t1,d))}`;
-const homeArc=(d,gap)=>{const a0=135-gap,a1=-135+gap;const A=pt(d,180+45-gap),B=pt(d,180-45+gap);return`M${P(...A)}A${d} ${d} 0 0 0 ${P(...B)}`};
-const arcBand=(r,a1,a2)=>`M${P(...pt(r,a1))}A${r} ${r} 0 0 1 ${P(...pt(r,a2))}`;
+const homeArc=(d,gap)=>{const A=pt(d,180+45-gap),B=pt(d,180-45+gap);return`M${P(...A)}A${d} ${d} 0 0 0 ${P(...B)}`};
+// outfield wall: 330 ft down the lines, 375 in the alleys, 400 to center
+const wallFt=a=>330+70*Math.cos(2*a*Math.PI/180);
+const wallPt=(a,extra=0)=>pt(wallFt(a)*PXFT+extra,a);
+const wallPath=(a1,a2,extra=0)=>{let d='';for(let a=a1;a<=a2+.001;a+=1)d+=(d?'L':'M')+P(...wallPt(a,extra));return d};
+const arcBand=(a1,a2,extra)=>wallPath(a1,a2,extra);
 const tiers={Premium:'#f5b623',Average:'#7a3cc0',Budget:'#2f9a63',Special:'#d0183f'};
 const S=[
- {n:'Home Plate Club',t:'Premium',price:'$8,000',per:'per season',only:'Season tickets only',d:'Padded seats right behind the plate, in-seat service and club lounge access.',g:[[homeArc(50,1.5),44]]},
- {n:'Lower Bowl',t:'Average',price:'$85',per:'per game',d:'Foul-line seats down the first and third base lines. Close to the action, great for foul balls.',g:[[lineSeg(-1,.012,.9,50),44],[lineSeg(1,.012,.9,50),44]]},
- {n:'Upper Deck',t:'Budget',price:'$18',per:'per game',d:'Second-level nosebleeds with panoramic views over the whole park and the city skyline.',g:[[lineSeg(-1,.012,.7,112),46],[homeArc(112,1.2),46],[lineSeg(1,.012,.7,112),46]]},
- {n:'The French Quarter',t:'Special',price:'$75',per:'per game',d:'Left field specialty seats: iron-lace balcony tables, a brass band and the beignet stand.',g:[[arcBand(330,-45,-7),42]],label:'French Quarter',id:'fqArc'},
- {n:'Standard Outfield',t:'Budget',price:'$30',per:'per game',d:'Regular outfield seating in right field.',g:[[arcBand(330,7,45),42]]},
+ {n:'Home Plate Club',t:'Premium',price:'$8,000',per:'per season',only:'Season tickets only',d:'Padded seats right behind the plate, in-seat service and club lounge access.',g:[[homeArc(58,1.5),38]]},
+ {n:'Lower Bowl',t:'Average',price:'$85',per:'per game',d:'Foul-line seats down the first and third base lines. Close to the action, great for foul balls.',g:[[lineSeg(-1,.02,.92,58),38],[lineSeg(1,.02,.92,58),38]]},
+ {n:'Upper Deck',t:'Budget',price:'$18',per:'per game',d:'Second-level nosebleeds with panoramic views over the whole park and the city skyline.',g:[[lineSeg(-1,.02,.72,110),42],[homeArc(110,1.2),42],[lineSeg(1,.02,.72,110),42]]},
+ {n:'The French Quarter',t:'Special',price:'$75',per:'per game',d:'Left field specialty seats: iron-lace balcony tables, a brass band and the beignet stand.',g:[[arcBand(-45,-9,26),38]],label:'French Quarter',id:'fqArc'},
+ {n:'Standard Outfield',t:'Budget',price:'$30',per:'per game',d:'Regular outfield seating in right field.',g:[[arcBand(9,45,26),38]]},
 ];
-const B=(r)=>pt(r,0);
-let ps=`<path d="M${P(HX,HY)}L${P(...pt(FL,-45))}A${FL} ${FL} 0 0 1 ${P(...pt(FL,45))}Z" fill="#0f6b3a"/>
-<path d="${arcBand(FL-7,-45,45)}" fill="none" stroke="#9c6b3c" stroke-width="12"/>
-<path d="M${P(HX,HY)}L${P(...pt(150,-45))}A150 150 0 0 1 ${P(...pt(150,45))}Z" fill="#13804a"/>
-<path d="M${P(HX,HY+14)}L${P(...pt(104,45))}A110 110 0 0 0 ${P(...pt(104,-45))}Z" fill="#b5804a"/>
-<path d="M${P(...pt(16,0))}L${P(...pt(80,45))}L${P(...pt(116,0))}L${P(...pt(80,-45))}Z" fill="#13804a"/>
-<circle cx="${f(B(62)[0])}" cy="${f(B(62)[1])}" r="9" fill="#b5804a"/>
-${[[80,45],[116,0],[80,-45]].map(([r,a])=>{const[x,y]=pt(r,a);return`<rect x="${f(x-5)}" y="${f(y-5)}" width="10" height="10" fill="#fff" transform="rotate(45 ${f(x)} ${f(y)})"/>`}).join('')}
-<path class="dr2" pathLength="1" fill="none" stroke="#fbf3e4" stroke-width="2.5" d="M${P(...pt(FL,-45))}L${P(HX,HY)}L${P(...pt(FL,45))}"/>
-<path class="dr2" pathLength="1" fill="none" stroke="#f5b623" stroke-width="5" d="${arcBand(FL+2,-45,45)}"/>
-<rect x="${HX-26}" y="${f(pt(330,0)[1]-11)}" width="52" height="22" rx="3" fill="#26123d" stroke="#f5b623" stroke-width="1.5"/>
-<text x="${HX}" y="${f(pt(330,0)[1]-18)}" text-anchor="middle" fill="#c5b6d6" font-size="12" font-family="Public Sans">Jumbotron</text>
-<path d="M${P(HX-8,HY-2)}h16v-8l-8-7-8 7z" fill="#fff" transform="rotate(180 ${HX} ${HY-6})"/>`;
+// infield, all in feet: bases 90 ft apart, rubber 60.5 ft, grass arc 95 ft from the rubber
+const F=(r,a)=>pt(r*PXFT,a);
+const B1=F(90,45),B2=F(127.28,0),B3=F(90,-45),RB=F(60.5,0);
+const ring=(c,r)=>`M${P(c[0]-r,c[1])}a${r} ${r} 0 1 0 ${f(2*r)} 0a${r} ${r} 0 1 0 ${f(-2*r)} 0Z`;
+const fair=`M${P(HX,HY)}L${P(...wallPt(-45))}${wallPath(-45,45).replace(/^M/,'L')}Z`;
+const foul=`M${P(...onLine(-1,1,34))}L${P(...onLine(-1,0,34))}A34 34 0 0 0 ${P(...onLine(1,0,34))}L${P(...onLine(1,1,34))}L${P(...wallPt(45))}${wallPath(-45,45).split('L').reverse().join('L').replace(/^M/,'L').replace(/LM/,'L')}Z`;
+const stripes=Array.from({length:14},(_,i)=>`<path d="M${P(HX,HY)}L${P(...pt(420,-45+i*6.43))}L${P(...pt(420,-45+(i+.5)*6.43))}Z" fill="#fff" fill-opacity=".035"/>`).join('');
+const dirtR=95*PXFT;
+const base=(c,r=4.5)=>`<rect x="${f(c[0]-r)}" y="${f(c[1]-r)}" width="${f(2*r)}" height="${f(2*r)}" fill="#fff" transform="rotate(45 ${f(c[0])} ${f(c[1])})"/>`;
+let ps=`<defs><clipPath id="fairClip"><path d="${fair}"/></clipPath></defs>
+<path d="${ring([HX,HY],34)}" fill="#0f6b3a"/>
+<path d="M${P(...onLine(-1,0,34))}L${P(...onLine(-1,1,34))}L${P(...wallPt(-45))}L${P(HX,HY)}L${P(...wallPt(45))}L${P(...onLine(1,1,34))}L${P(...onLine(1,0,34))}Z" fill="#0f6b3a"/>
+<path d="${fair}" fill="#13804a"/>
+<g clip-path="url(#fairClip)">${stripes}
+ <path d="${wallPath(-45,45,-5)}" fill="none" stroke="#9c6b3c" stroke-width="11"/>
+ <path d="${ring(RB,dirtR)}" fill="#b5804a"/>
+ <path d="M${P(HX,HY)}L${P(...B1)}L${P(...B2)}L${P(...B3)}Z" fill="none" stroke="#b5804a" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M${P(...F(7,45))}L${P(...F(84,45))}L${P(...F(120,0))}L${P(...F(84,-45))}L${P(...F(7,-45))}Z" fill="#13804a"/>
+</g>
+<path d="${ring([HX,HY],13*PXFT)}" fill="#b5804a"/>
+<path d="${ring(RB,9*PXFT)}" fill="#b5804a"/><rect x="${f(RB[0]-2.4)}" y="${f(RB[1]-.6)}" width="4.8" height="1.4" fill="#fff"/>
+${base(B1)}${base(B2)}${base(B3)}
+<path d="M${f(HX-3.6)} ${f(HY-3)}h7.2v3l-3.6 3.4l-3.6-3.4z" fill="#fff"/>
+<path d="M${f(HX-7.6)} ${f(HY-5)}h3.4v8h-3.4zM${f(HX+4.2)} ${f(HY-5)}h3.4v8h-3.4z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".6"/>
+<path class="dr2" pathLength="1" fill="none" stroke="#fbf3e4" stroke-width="2" d="M${P(...wallPt(-45))}L${P(HX,HY)}L${P(...wallPt(45))}"/>
+<path class="dr2" pathLength="1" fill="none" stroke="#f5b623" stroke-width="4" d="${wallPath(-45,45)}"/>
+${[[-40,330],[-22.5,375],[0,400],[22.5,375],[40,330]].map(([a,d])=>{const[x,y]=wallPt(a,-15);return`<text x="${f(x)}" y="${f(y+3)}" text-anchor="middle" fill="#fbf3e4" fill-opacity=".75" font-size="9" font-weight="700" font-family="Public Sans">${d}</text>`}).join('')}
+${(()=>{const d=n=>{const[x0,y0]=onLine(n,.1,40),[x1,y1]=onLine(n,.28,40);return`<path d="M${P(x0,y0)}L${P(x1,y1)}" stroke="#14091f" stroke-width="8" stroke-linecap="round"/>`};return d(-1)+d(1)})()}
+<path d="${wallPath(-7,7,14)}" fill="none" stroke="#0a3d22" stroke-width="28"/>
+${(()=>{const[x,y]=wallPt(0,14);return`<text x="${f(x)}" y="${f(y+4)}" text-anchor="middle" fill="#cfe9da" font-size="10" font-weight="700" font-family="Public Sans">Batter’s eye</text>`})()}
+${(()=>{const a=27,[x,y]=wallPt(a,76);return`<g transform="rotate(${a} ${f(x)} ${f(y)})"><rect x="${f(x-34)}" y="${f(y-12)}" width="68" height="24" rx="3" fill="#26123d" stroke="#f5b623" stroke-width="1.5"/><text x="${f(x)}" y="${f(y+4)}" text-anchor="middle" fill="#ffd76a" font-size="11" font-weight="700" font-family="Public Sans">Jumbotron</text></g>`})()}`;
 S.forEach((s,i)=>s.g.forEach(([d,w],k)=>{ps+=`<path class="sec" data-i="${i}" ${s.id&&!k?`id="${s.id}"`:''} tabindex="0" role="button" aria-label="${s.n}, ${s.t==='Special'?'Average':s.t} tier" stroke="${tiers[s.t]}" stroke-width="${w}" d="${d}"/>`}));
 S.filter(s=>s.label).forEach(s=>{ps+=`<text font-size="14" font-weight="700" fill="#fff" font-family="Public Sans" pointer-events="none" dy="5"><textPath href="#${s.id}" startOffset="50%" text-anchor="middle">${s.label}</textPath></text>`});
 $('#parkSvg').innerHTML=ps;
@@ -401,12 +424,6 @@ $('#ogrid').innerHTML=team.map((t,i)=>`<article class="oc rv d${i}"><div class="
 $('#bcards').innerHTML=team.map(t=>`<div class="bc" style="--c:${t[3]}"><img src="assets/img/logo.webp" alt=""><div class="bct"><b>${t[0]}</b><span class="r">${t[1]}</span><i></i><span class="o">New Orleans Harlequins</span><span class="a">501 O’Bannon Street<br>New Orleans, LA 70114</span></div></div>`).join('');
 let q='';seed=3;for(let y=0;y<10;y++)for(let x=0;x<10;x++)if(rnd()>.5||(x<3&&y<3)||(x>6&&y<3)||(x<3&&y>6))q+=`<rect x="${x*8}" y="${y*8}" width="8" height="8"/>`;
 $('#qr').innerHTML=`<g fill="#22103a">${q}</g>`;
-
-/* ---------- project hub ---------- */
-const hub=[['Step 1',[['Team Basics','#story'],['Team Website','#top'],['Team Logo & Marks','#logos'],['Roster with Salary','#roster'],['Stadium Seating & Pricing','#ballpark']]],
- ['Step 2',[['Schedule (30 Games)','#schedule'],['Schedule Poster','assets/img/schedule-poster.webp'],['Uniforms (Clothing Design)','#uniforms'],['Fan T-Shirt','#shop'],['Staff Polo','#shop'],['Business Cards or Ticket','#gameday'],['VIP Pass','assets/img/vip-pass.webp'],['Magazine Ad or Cover','assets/img/magazine-cover.webp']]],
- ['Step 3',[['Promotion & Sponsorship Deck','#gameday'],['Pre-Game, Music Mix or Jumbotron','#gameday'],['Ballpark Tour & French Quarter','#tour'],['Front Office','#front-office']]]];
-$('#hub').innerHTML=hub.map(h=>`<div><h3>${h[0]}</h3><ul>${h[1].map(l=>`<li><a href="${l[1]}"${l[1][0]==='#'?'':' target="_blank" rel="noopener"'}>${l[0]}</a><span class="chip">${l[0]==='Team Basics'||l[0]==='Team Website'||l[0]==='Front Office'||l[0]==='Ballpark Tour & French Quarter'||l[0]==='Schedule (30 Games)'||l[0]==='Schedule Poster'||l[0]==='VIP Pass'||l[0]==='Fan T-Shirt'||l[0]==='Staff Polo'||l[0]==='Magazine Ad or Cover'||l[0]==='Roster with Salary'||l[0]==='Uniforms (Clothing Design)'||l[0]==='Team Logo & Marks'||l[0]==='Stadium Seating & Pricing'?'Live':'Placeholder'}</span></li>`).join('')}</ul></div>`).join('');
 
 /* ---------- reveals ---------- */
 const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.15});
