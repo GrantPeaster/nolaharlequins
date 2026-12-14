@@ -66,7 +66,6 @@ nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 11px;
 nav.main a:hover,nav.main a.on{color:var(--ink);background:rgba(255,255,255,.07)}
 nav.main a.on{box-shadow:inset 0 -3px 0 var(--gold)}
 .menu{display:none;margin-left:auto;min-height:44px;min-width:44px;background:none;border:2px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-weight:700;padding:0 14px}
-.sponsorbar{display:flex;justify-content:center;gap:10px;align-items:center;font-size:13px;color:var(--mute);padding:6px;background:var(--grn2)}
 @media(max-width:1260px){nav.main a{padding:8px 7px;font-size:14px}}
 @media(max-width:1080px){.menu{display:block}nav.main{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg2);padding:12px;border-bottom:2px solid var(--gold)}nav.main.open{display:flex}nav.main a{padding:12px}.hd .btn{display:none}}
 
@@ -471,6 +470,17 @@ tfoot td{font-weight:700;color:var(--gold);background:rgba(0,0,0,.2)}
 @media(max-width:900px){.c4,.c5,.c7,.c8,.c6{grid-column:1/-1}}
 
 /* ---------- sponsors / office / footer ---------- */
+.partners{margin-top:70px}
+.stick{margin:26px calc(50% - 50vw) 0;background:#14091f;overflow:hidden;white-space:nowrap;border-block:4px solid var(--gold)}
+.stick>div{display:inline-flex;align-items:center;gap:56px;padding:22px 0;animation:mq 40s linear infinite}
+.stick:hover>div{animation-play-state:paused}
+.spi{display:inline-flex;align-items:center;height:58px}
+.spi::after{content:"◆";margin-left:56px;color:rgba(245,182,35,.45);font-size:16px}
+.spi img{display:none}
+.spi b{font:900 30px/1 "Big Shoulders Display";color:var(--gold);letter-spacing:.02em;text-transform:uppercase}
+.spi.has b{display:none}
+.slogo{display:block;height:58px;background:var(--gold);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+@media(prefers-reduced-motion:reduce){.stick>div{animation:none;flex-wrap:wrap;justify-content:center;white-space:normal;display:flex}.stick .spi[aria-hidden]{display:none}}
 .spons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
 .spons .ph{aspect-ratio:2.2}
 .office{background:var(--cream);color:#22103a}
