@@ -248,7 +248,7 @@ const SC={};
   ${conf}${para(190,250,110,['#5b1f96','#f5b623'],-12)}${para(420,190,130,['#fbf3e4','#0f7a43'],6)}${para(630,270,100,['#f5b623','#d0183f'],14)}${beads}`;
 }
 const TOUR=[
- {mode:'park',scene:'gate',img:'render-gate',t:'The Gate',x:'Fans walk in under a gold archway in Harlequins purple, with pennants overhead and the brass band warming up. Will call and the team store sit just inside.',c:['Main entry','Will call','Team store']},
+ {mode:'park',scene:'gate',img:'render-gate',t:'The Gate',x:'Fans walk in off O’Bannon Street under a gold archway in Harlequins purple, with pennants overhead and the brass band warming up. Will call and the team store sit just inside.',c:['Main entry','Will call','Team store']},
  {mode:'park',scene:'home',img:'render-home-plate',t:'The View from Home',x:'From behind the plate the whole park opens up: the infield, a dark green batter\u2019s eye in center field, the jumbotron in right, and the New Orleans skyline and riverfront beyond the outfield wall.',c:['Home Plate Club','Batter\u2019s eye','Right field jumbotron','Skyline view']},
  {mode:'park',scene:'food',img:'render-concourse',t:'The Concourse Market',x:'Under brick arches and Mardi Gras pennants, the main concourse is lined with stands: beignets and café au lait at Café du Quin, gumbo and jambalaya at the Cajun Kitchen, hot dogs and pretzels at Ballpark Classics, and jerseys and caps at Harlequins Gear.',c:['Café du Quin','Cajun Kitchen','Ballpark Classics','Harlequins Gear']},
  {mode:'fq',scene:'balc',img:'render-fq-balconies',t:'Balcony Seats',x:'Three levels of iron-lace balconies rise over the left field wall, with rail-side tables, gas lanterns and hanging ferns, and French Quarter seats in purple and green right below. $75 a game.',c:['Left field','Three balcony levels','Rail-side tables','$75 per game']},
@@ -397,8 +397,8 @@ $('#sgrid').innerHTML=shop.map((s,i)=>`<article class="sc rv d${i}"><div class="
 
 /* ---------- people ---------- */
 const team=[['Grant','General Manager','Runs daily operations, the salary cap, ticket and sponsorship pricing.','var(--pur)'],['Caleb','Marketing Director','Leads graphic design and the marketing campaign.','var(--grn)'],['Addi','Public Relations Coordinator','Final approval on everything the public sees and hears.','#c08a00'],['Gabby','Media Specialist','Photos, music, video and keeping the tech running.','var(--jam)']];
-$('#ogrid').innerHTML=team.map((t,i)=>`<article class="oc rv d${i}"><div class="av" style="--c:${t[3]}"><span>${t[0][0]}</span></div><h3>${t[0]}</h3><div class="role">${t[1]}</div><p>${t[2]}</p><p class="note" style="color:#7a6a8c">Phone and email TBA</p></article>`).join('');
-$('#bcards').innerHTML=team.map(t=>`<div class="bc" style="--c:${t[3]}"><div><b>${t[0]}</b><br>${t[1]}</div><div>New Orleans Harlequins<br>Phone · email TBA</div></div>`).join('');
+$('#ogrid').innerHTML=team.map((t,i)=>`<article class="oc rv d${i}"><div class="av" style="--c:${t[3]}"><span>${t[0][0]}</span></div><h3>${t[0]}</h3><div class="role">${t[1]}</div><p>${t[2]}</p></article>`).join('');
+$('#bcards').innerHTML=team.map(t=>`<div class="bc" style="--c:${t[3]}"><img src="assets/img/logo.webp" alt=""><div class="bct"><b>${t[0]}</b><span class="r">${t[1]}</span><i></i><span class="o">New Orleans Harlequins</span><span class="a">501 O’Bannon Street<br>New Orleans, LA 70114</span></div></div>`).join('');
 let q='';seed=3;for(let y=0;y<10;y++)for(let x=0;x<10;x++)if(rnd()>.5||(x<3&&y<3)||(x>6&&y<3)||(x<3&&y>6))q+=`<rect x="${x*8}" y="${y*8}" width="8" height="8"/>`;
 $('#qr').innerHTML=`<g fill="#22103a">${q}</g>`;
 
